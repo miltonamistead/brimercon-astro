@@ -180,7 +180,7 @@ Full design: `docs/lead-capture.md`. Summary:
 - Calling stays primary; the form is the fallback for people who will not phone.
 - Works without JavaScript (`POST /api/lead/` → `303` to `/thank-you/`) and with it (fetch → inline confirmation). Non-JSON errors render a real HTML page carrying the call button, never a bare JSON body (audit H5). `source_path` is validated as same-site.
 - `POST /api/lead/` validates, then fans out to configured deliveries: **email** (Resend) and **webhook** (Zapier→Sheet or Housecall Pro). A file store is QA scaffolding and **does not count as delivery**.
-- `LEAD_REQUIRE_DELIVERY` defaults to **true** (audit H2): if no real channel accepts the lead, the endpoint fails loudly and the page tells the person to call. Two independent channels must be live before the swap.
+- `LEAD_REQUIRE_DELIVERY` defaults to **true** (audit H2): if no real channel accepts the lead, the endpoint fails loudly and the page tells the person to call. Leads are email-only as of the 2026-11-28 cutover (decision recorded in `docs/decisions-log.md`); the webhook channel stays in code but is not configured.
 - **No new GoHighLevel webhook** (audit H7): that account belongs to the outgoing agency. GHL is not cancelled here, but the twin does not build a new dependency on it.
 
 ---

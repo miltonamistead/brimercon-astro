@@ -8,7 +8,7 @@ Live today: forms on home, contact, request-service and every service and town p
 
 ## 1. Form (client)
 
-Component `src/components/LeadForm.astro`, rendered on `/`, `/contact/`, `/request-service/`, all `/services/*` and all `/service-areas/*`.
+Component `src/components/LeadForm.astro`. It renders directly on `/contact/`, `/request-service/` and the three membership plan pages, and through `src/components/RequestFormSection.astro` near the bottom of `/`, all `/services/*` and all `/service-areas/*` (added 2026-11-28; 45 pages in total). On those pages the link under each call button jumps to the on-page form.
 
 Short by design (audit H3). Three required fields; everything else optional. Every extra required field costs leads, and Brimer can get the rest on the phone.
 
@@ -28,11 +28,11 @@ Short by design (audit H3). Three required fields; everything else optional. Eve
 
 Dropped from the live form: **preferred timing** (audit H3). It shaped no dispatch decision and added a field. Urgency belongs in "what is wrong", and anything genuinely urgent should be a phone call, which the page says.
 
-Markup rules: a real `<label for>` on every control; `inputmode="tel"` and `autocomplete` on phone and name; error summary in an `aria-live="polite"` region; submit reads "Send request"; no reCAPTCHA; no third-party scripts.
+Markup rules: a real `<label for>` on every control; `inputmode="tel"` and `autocomplete` on phone and name; an inline error line above the form (not yet an `aria-live` region); submit reads "Send request"; no reCAPTCHA; no third-party scripts.
 
 ### Progressive enhancement
 
-- **No JavaScript:** `<form method="post" action="/api/lead/">`. Success → `303` to `/thank-you/?ref=<leadId>`. Failure → `303` back to `<source_path>?form=error#lead-form`, or `?form=unavailable` when delivery failed, so the page can lead with the phone number.
+- **No JavaScript:** `<form method="post" action="/api/lead/">`. Success → `303` to `/thank-you/?ref=<leadId>`. Validation failure → `303` back to `<source_path>?form=error#lead-form`; the static page does not yet read that parameter, so a no-JavaScript visitor sees the form again without a message. Delivery failure → a `503` HTML page that leads with the phone number.
 - **With JavaScript** (≤ 5 KB, inline script in `src/components/LeadForm.astro`): intercepts submit, posts to `/api/lead/` with `Accept: application/json`, disables the button while pending, then swaps in the confirmation panel or the error panel. Both panels carry the call button.
 
 The endpoint path is always written **with a trailing slash** (`/api/lead/`, audit H4) to match `trailingSlash: 'always'`. A POST to `/api/lead` would take a redirect, and a redirected POST is where form submissions quietly die.
@@ -52,10 +52,10 @@ Pipeline (all in `src/lib/leads.ts`, a single module):
 1. Parse — body to a plain object regardless of encoding.
 2. Validate — rules above. Honeypot filled or time trap tripped: respond as success but deliver nothing. Phone normalised to E.164, raw string kept.
 3. Enrich — `id` (`ld_` + 12 chars), `receivedAt`, `sourcePath`, `serviceContext`, `townContext`, `userAgent`, `ipHash` (SHA-256 of IP plus a daily salt; no raw IP stored).
-4. Deliver — every configured adapter via `Promise.allSettled`, 8 s timeout each.
+4. Deliver — every configured adapter in parallel (`Promise.all`; each adapter catches its own errors), 8 s timeout each.
 5. Decide (audit H2): if **no delivery channel accepted the lead** and `LEAD_REQUIRE_DELIVERY` is true, return `503` and render the call-us page. Never show "Request received" for a lead that went nowhere.
 6. Always write one JSON line to stdout, so Vercel function logs hold a record even when every adapter fails.
-7. Soft rate limit: 5 submissions per `ipHash` per 10 minutes.
+7. Soft rate limit: 5 submissions per `ipHash` per 10 minutes, held in memory per function instance, checked after validation. Failed deliveries count toward it. Behind Cloudflare's proxy the address the function sees may be Cloudflare's rather than the visitor's; not yet verified.
 
 Lead record (type `LeadRecord` in `src/lib/leads.ts`):
 
@@ -110,7 +110,7 @@ Also recorded in `docs/swap-runbook.md`.
 
 In the **new** Vercel project for this repo, never the live one: Settings → Environment Variables.
 
-1. **Email.** Create a Resend account and an API key. Set `RESEND_API_KEY` and `LEAD_TO_EMAIL`. Until a sending domain is verified, Resend's test sender only delivers to the account owner's own address, so set `LEAD_TO_EMAIL` to that address for QA and switch to `service@brimerplumbing.com` after verification.
+1. **Email.** Done 2026-11-28: `brimerplumbing.com` is verified in the Resend account (DKIM TXT `resend._domainkey`, CNAMEs `rsend` and `send`, all at GoDaddy). `RESEND_API_KEY` is set per environment, `LEAD_TO_EMAIL` is `service@brimerplumbing.com`, and `LEAD_FROM_EMAIL` is `Brimer Website <website@brimerplumbing.com>`. Keep the sender different from the recipient: a test sent from `service@` to `service@` was accepted by Google but skipped the inbox.
 2. **Second channel — not required.** Email-only scope (Nov 28): leave `LEAD_WEBHOOK_URL` unset. The webhook channel stays available in code if a second channel is ever wanted.
 3. Set `LEAD_STORE=none`. Leave `LEAD_REQUIRE_DELIVERY=true`.
 4. Redeploy so the function picks up the variables.
@@ -120,7 +120,7 @@ All reversible, all inside the new project.
 
 ## 5. Spam and abuse
 
-Honeypot, time trap, strict validation, soft rate limit, same-origin check. No Google reCAPTCHA: it is a third-party script on every page and it costs real leads from older homeowners. If spam appears after the swap, add Cloudflare Turnstile (`PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`); the adapter slot is reserved in `src/lib/leads.ts`.
+Honeypot, time trap, strict validation, soft rate limit, same-origin check. No Google reCAPTCHA: it is a third-party script on every page and it costs real leads from older homeowners. If spam appears after the swap, add Cloudflare Turnstile (`PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`); no adapter exists yet; the check would go in `validate()` in `src/lib/leads.ts`.
 
 ## 6. Privacy
 
