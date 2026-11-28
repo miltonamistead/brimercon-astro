@@ -54,3 +54,22 @@ Two changes made with that approval:
 Also on this date: lead email goes out from `website@brimerplumbing.com` to
 `service@brimerplumbing.com`. A first test sent from `service@` to itself was accepted
 by Google but skipped the inbox; the second, from `website@`, landed.
+
+## 2026-11-28: Cutover to production
+
+brimercon.com moved to this build at about 9:50 AM Pacific. Full record in
+`docs/swap-runbook.md`. Decisions Milton made on the day:
+
+- Production project is `brimercon-astro`; the rebuild was merged to `main` (PR #1).
+- Lead form goes on the homepage and every service and town page, bottom of page,
+  town or service prefilled; timing dropdown and urgent checkbox stay dropped (PR #4).
+- OTTO stays (D9). The Search Atlas account is Brimer's own, not the agency's, so
+  earlier notes calling the worker agency-installed are wrong on ownership.
+- GA4 on in Production with the existing property `G-JN4WLJHEZJ`. Tag Manager and
+  GoHighLevel tracking are not carried over; Google Ads tracking is deferred until
+  ads start.
+- Old town photo addresses are not forwarded: the new town photos are different,
+  AI-generated images made during the build. 22 old page addresses are forwarded (PR #6).
+- Vercel plan moved from Hobby to Pro.
+- The `www` DNS record now targets this project's own Vercel address.
+- A 14-day daily check of the live site runs through 2026-12-12.

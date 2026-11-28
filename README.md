@@ -1,6 +1,6 @@
 # brimercon-astro
 
-Parallel **noindex** Astro rebuild of [brimercon.com](https://www.brimercon.com) for Clearline Services LLC dba Brimer Plumbing (Truckee, CA). The live site stays untouched until Milton names a swap. This repo is the twin: same URL map, in-house lead capture, staging that cannot compete with live rankings.
+The Astro build of [brimercon.com](https://www.brimercon.com) for Clearline Services LLC dba Brimer Plumbing (Truckee, CA). **Live since 2026-11-28**: `main` deploys to production through the `brimercon-astro` Vercel project. `docs/swap-runbook.md` records the cutover; the rules and plan below were written while this was a noindex staging twin, so read them with that in mind.
 
 **Start with [`PLAN.md`](PLAN.md).** It links the URL map, lead-capture design, technical SEO checklist, QA plan, and the (do-not-run) swap runbook.
 

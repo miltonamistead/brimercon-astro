@@ -1,42 +1,54 @@
-# Swap runbook — production cutover (DO NOT EXECUTE IN THIS PHASE)
+# Swap runbook: production cutover (executed 2026-11-28)
 
-This file exists so the cutover is designed now and nobody improvises it later. **No step below may run until Milton explicitly names the swap.** Agents do not hold Cloudflare, GoDaddy, or live-Vercel credentials and must not ask for them for this purpose. Milton types every password (rebuild plan hard hold).
+brimercon.com moved to this build on Saturday 28 November 2026 at about 9:50 AM Pacific. This file records what was done, in the order it was done, and what a rollback or a repeat would take. It replaces the earlier plan, which assumed a DNS-driven swap; the domain actually moves when Vercel verifies ownership, not when DNS changes.
 
-Preconditions (all in this repo, all verifiable):
+## Where things live now
 
-1. M0 to M3 gates green; `docs/qa/*` complete; Sierra QA sign-off recorded in the PR.
-2. The still-open decisions in `PLAN.md` §12 answered by Milton: at least D2 (membership prices), D5 (email sending domain) and D9 (OTTO worker).
-3. **Email lead delivery** live and tested on the preview with `LEAD_REQUIRE_DELIVERY=true`: a test lead lands as email in service@brimerplumbing.com (Resend, sending domain brimerplumbing.com) with the lead's email as reply-to. No CRM or webhook channel (Nov 28 scope: leads land as email only). A file store does not count.
-4. A recent copy of the live sitemap and headers saved (`npm run crawl` the same day) so nothing regresses unnoticed.
+| Asset | Owner | Notes |
+|---|---|---|
+| Website repo | Milton | `miltonamistead/brimercon-astro`, production branch `main` |
+| Vercel project serving the domain | Milton | `brimercon-astro`, team "Milton's projects", Pro plan. `brimercon-astro-staging` also builds every push and stays noindex. |
+| Lead email | Milton | Resend account "brimerplumbing", sending domain `brimerplumbing.com` (DNS at GoDaddy). From `website@brimerplumbing.com` to `service@brimerplumbing.com`. No CRM, no webhook. |
+| GoHighLevel | Dream Surge | Not used by this site. Forms no longer post there. Cancelling is a separate decision. |
+| Search Atlas and the OTTO worker | Milton | Brimer's own Search Atlas account. The Cloudflare worker `otto-pixel-worker` runs on `brimercon.com/*` and `www.brimercon.com/*` and stays (decision D9, 2026-11-28). Zero OTTO fixes deployed; any deployed later would override titles and meta sent by this site. |
+| DNS for brimercon.com | Milton | Cloudflare, proxied. Registrar is GoDaddy. |
+| Analytics | Milton | GA4 `G-JN4WLJHEZJ`, Production only. Tag Manager (`GTM-N4VT3XS5`) and GoHighLevel tracking were on the old site and are not loaded here. Add Google Ads conversion tracking when ads start. |
 
-## Ownership at cutover (audit H7)
+## What was done, in order
 
-The point of this project is that Brimer owns the pipeline. Confirm every row before switching DNS.
+1. **Lead email.** Added Resend's three records for `brimerplumbing.com` at GoDaddy (TXT `resend._domainkey`, CNAME `rsend`, CNAME `send`), verified the domain, created an API key, and set `RESEND_API_KEY`, `LEAD_TO_EMAIL` and `LEAD_FROM_EMAIL` on the `brimercon-astro` project. A test from `service@` to `service@` was accepted by Google but skipped the inbox; sending from `website@` fixed it.
+2. **Production branch.** Merged the rebuild into `main` (PR #1) so the project's Production environment builds it.
+3. **Content decisions.** Titles and H1s signed off with a town-title pattern and a water heaters fix (PR #3). Lead form added to the homepage and every service and town page (PR #4). 22 old addresses forwarded (PR #6).
+4. **Indexing switches.** Set `PUBLIC_INDEXABLE=true` in Production and removed the `X-Robots-Tag` header from `vercel.json` (PR #5). Checked on `brimercon-astro.vercel.app`: `index, follow` on every page except `/thank-you/` and 404, 65 sitemap URLs, canonicals on `https://www.brimercon.com`.
+5. **Pre-move checks.** All 53 addresses in the old sitemap returned 200 on the new build. Search Atlas showed nearly all backlinks pointing at the homepage, about 2,300 of them at the non-www address, so the non-www forward was the thing to protect.
+6. **Domain move.** In the `brimercon-astro` project, added `www.brimercon.com` (Production) with "redirect apex to www" on. Vercel reported both names as linked to another account and asked for two TXT records at `_vercel.brimercon.com`. Added both in Cloudflare. Vercel verified within a minute and the domain moved; that was the switch.
+7. **Verification on the real domain.** 53 of 53 old addresses 200; `https://brimercon.com/`, `http://brimercon.com/` and `http://www.brimercon.com/` all end at `https://www.brimercon.com/`; no noindex anywhere; sitemap and robots.txt correct; GA4 and the OTTO tag present; a test lead from `/services/water-heaters/` delivered.
+8. **DNS tidy-up.** Changed the `www` CNAME from the old project's target (`1cbdc8d318c66e5a.vercel-dns-016.com`) to this project's (`1bd3814762323cf7.vercel-dns-017.com`), still proxied. The apex A record (`76.76.21.21`) is Vercel's general address and was left alone.
+9. **Search Console.** Submitted `https://www.brimercon.com/sitemap-index.xml`. No sitemap for the current site had been submitted before.
+10. **Monitoring.** A scheduled daily check runs for 14 days, through 2026-12-12.
 
-| Asset | Owner before | Owner after | Action at swap |
-|---|---|---|---|
-| Website repo | Dream Surge (agency) | Milton | Already true for this repo |
-| Vercel project serving the domain | Agency project | Milton's new project | Domain moves to the new project |
-| GoHighLevel account, forms and webhooks | Agency | Not used by the twin | Nothing. No new GHL webhook is created (decision D6). Cancelling GHL is a separate, later decision. |
-| Lead email | GHL pipeline | Milton's Resend account into his inbox | Verify a live test lead arrives |
-| Lead record store | GHL | Milton's email inbox (Resend) | Verify a live test lead arrives |
-| Google Business Profile | Milton | Milton | No writes, ever, from this project |
-| Search Atlas / OTTO | Agency-installed Cloudflare worker | Decision D9 | No deploys either way |
-| DNS (Cloudflare) and registrar (GoDaddy) | Milton | Milton | Milton types every credential |
+## Things that differ from what the old plan expected
 
-## Steps (agent executes; Milton gates Production/DNS changes and types every credential)
+- Vercel answers redirects with **308**, not 301. An unslashed address takes two hops (add the slash, then forward).
+- Indexable pages carry a robots meta tag reading `index, follow`. "No robots meta" is not the test; "no noindex" is.
+- Vercel shows **Proxy Detected** on both domain names because Cloudflare sits in front. It is advisory. The old site ran the same way and OTTO depends on the proxy.
+- Cloudflare prepends its managed robots.txt, which blocks several AI crawlers (GPTBot, ClaudeBot, Google-Extended and others). That is a Cloudflare setting, not part of this repo.
 
-1. **Freeze** — no content changes on either site for the cutover window. Note the live `Last-Modified` headers.
-2. **Two-key indexable PR** (code): set `PUBLIC_INDEXABLE=true` in the Vercel project's Production environment (env change, Milton) **and** merge a PR that removes the `X-Robots-Tag` header block from `vercel.json`. Build locally with `PUBLIC_INDEXABLE=true` and confirm: `robots.txt` keeps `Allow: /` and gains the `Sitemap:` line, `sitemap-index.xml` is present with 65 URLs, no robots meta except `/thank-you/` and `404`, canonicals self-referencing. Also turn **Deployment Protection off** at this point, and not before.
-3. **Domain** — in the **twin's** Vercel project add `www.brimercon.com` (primary) and `brimercon.com` (redirect to www, 308). Vercel shows the required DNS. Do not remove the domain from the old project until step 5 is verified.
-4. **DNS (Cloudflare)** — change the `www` and apex records to the values Vercel gives for the new project. Keep Cloudflare proxy status as today unless Vercel's instructions require DNS-only. **Decision D9:** the OTTO Cloudflare worker route stays or goes here; either way OTTO deploys remain 0.
-5. **Verify** (within minutes): `curl -I https://www.brimercon.com/` → 200, `x-vercel-id` present, **no** `x-robots-tag: noindex`; HTML has no robots meta; `/robots.txt` allows; `/sitemap-index.xml` 200; `/water-heater-services/` → 301 → `/services/water-heaters/`; `/about` → 308 → `/about/`; apex → 308 → www; `/images/og-default.jpg` 200; form submit reaches the inbox; phone links `tel:+15305870733` everywhere.
-6. **Search Console** — resubmit `https://www.brimercon.com/sitemap-index.xml`; request indexing for `/`, `/services/water-heaters/`, `/service-areas/truckee/`. No other GSC changes.
-7. **GBP** — nothing. The website link already points at `https://www.brimercon.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`, which the twin serves. No GBP writes.
-8. **GHL** — leave the account as is. The live GHL forms stop receiving because the new pages do not load GHL, and by decision D6 no replacement GHL webhook is created: leads go to Milton's own email. Cancelling the GHL contract is a separate later decision.
-9. **Monitor for 14 days** — daily: `curl -I` checks above; Vercel function logs for `/api/lead`; GSC coverage for "Excluded by noindex" (must be 0) and "Duplicate, Google chose different canonical" (apex/www split should shrink). Weekly: Search Atlas REST GET of project 149351 and the GSC query rows in `docs/qa-plan.md` §6.
-10. **Rollback** — repoint the Cloudflare `www`/apex records to the old Vercel project's values (keep them written down in step 4) and re-add the `X-Robots-Tag` block to the twin. Old project is left intact until day 14.
+## Rollback
 
-## What this runbook never does
+- **To an earlier build of this site:** Vercel project, Deployments, pick a previous Production deployment and promote it. Seconds, no DNS involved.
+- **To hide the site from search again:** set `PUBLIC_INDEXABLE` to `false` in Production and restore the `X-Robots-Tag` header in `vercel.json`, then redeploy.
+- **To the old Dream Surge site:** not possible from this side. The domain now belongs to Milton's Vercel team; the old project lost it at step 6. Dream Surge would have to re-add and re-verify the domain in their account. Changing DNS alone does not do it, because Vercel serves a domain from whichever project holds it.
 
-Contact Hunter or Dream Surge. Deploy OTTO. Write to GBP. Cancel GHL. Move the registrar or the Cloudflare zone. Add prices. Add Nevada.
+## Still open
+
+- Watch Search Console for the sitemap moving from "Couldn't fetch" to "Success", and for coverage changes over the first two weeks.
+- The lead form's rate limit may be keyed on Cloudflare's address rather than the visitor's (`docs/lead-capture.md`). Not verified.
+- A page left open more than 24 hours silently drops its submission (`trippedTimeTrap` in `src/lib/leads.ts`). Worth changing to a visible error.
+- `scripts/qa-form.mjs` still expects a webhook channel, which the email-only setup does not have.
+- `scripts/qa-first-screen-static.mjs` fails on `/membership/` (missing first-screen markers). It is not part of `npm run build`.
+- About 2,000 new backlinks to the homepage appeared in Search Atlas in late 2026, some from sources that look like paid link networks. Origin unknown.
+
+## What this project still never does
+
+Contact Hunter or Dream Surge. Write to the Google Business Profile. Deploy OTTO fixes. Cancel GoHighLevel. Move the registrar or the Cloudflare zone. Add out-of-area place names. Each of those is Milton's call alone.
