@@ -5,16 +5,225 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-        { "key": "X-Frame-Options", "value": "DENY" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/water-heater-services", "destination": "/services/water-heaters/", "permanent": true },
-    { "source": "/water-heater-services/", "destination": "/services/water-heaters/", "permanent": true },
-    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true }
+    {
+      "source": "/water-heater-services",
+      "destination": "/services/water-heaters/",
+      "permanent": true
+    },
+    {
+      "source": "/water-heater-services/",
+      "destination": "/services/water-heaters/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/reviews.html",
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/plumbing_services.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/bathroom_services.html",
+      "destination": "/services/kitchen-bath-plumbing/",
+      "permanent": true
+    },
+    {
+      "source": "/appointment.html",
+      "destination": "/request-service/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Blog",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/Blog/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/frozen-burst-pipes",
+      "destination": "/services/frozen-burst-pipes/",
+      "permanent": true
+    },
+    {
+      "source": "/frozen-burst-pipes/",
+      "destination": "/services/frozen-burst-pipes/",
+      "permanent": true
+    },
+    {
+      "source": "/kitchen-bath-plumbing",
+      "destination": "/services/kitchen-bath-plumbing/",
+      "permanent": true
+    },
+    {
+      "source": "/kitchen-bath-plumbing/",
+      "destination": "/services/kitchen-bath-plumbing/",
+      "permanent": true
+    },
+    {
+      "source": "/gas-plumbing-services",
+      "destination": "/services/gas-services/",
+      "permanent": true
+    },
+    {
+      "source": "/gas-plumbing-services/",
+      "destination": "/services/gas-services/",
+      "permanent": true
+    },
+    {
+      "source": "/moen-flo",
+      "destination": "/services/smart-leak-shutoff/",
+      "permanent": true
+    },
+    {
+      "source": "/moen-flo/",
+      "destination": "/services/smart-leak-shutoff/",
+      "permanent": true
+    },
+    {
+      "source": "/how-does-moen-flo-work",
+      "destination": "/services/smart-leak-shutoff/",
+      "permanent": true
+    },
+    {
+      "source": "/how-does-moen-flo-work/",
+      "destination": "/services/smart-leak-shutoff/",
+      "permanent": true
+    },
+    {
+      "source": "/how-does-moen-flo-detect-leaks",
+      "destination": "/services/smart-leak-shutoff/",
+      "permanent": true
+    },
+    {
+      "source": "/how-does-moen-flo-detect-leaks/",
+      "destination": "/services/smart-leak-shutoff/",
+      "permanent": true
+    },
+    {
+      "source": "/plumbing-repair",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/plumbing-repair/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/plumbing-installation",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/plumbing-installation/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/location-hub-page",
+      "destination": "/service-areas/",
+      "permanent": true
+    },
+    {
+      "source": "/location-hub-page/",
+      "destination": "/service-areas/",
+      "permanent": true
+    },
+    {
+      "source": "/signs-your-tahoe-home-needs-a-water-heater-replacement",
+      "destination": "/services/water-heaters/",
+      "permanent": true
+    },
+    {
+      "source": "/signs-your-tahoe-home-needs-a-water-heater-replacement/",
+      "destination": "/services/water-heaters/",
+      "permanent": true
+    },
+    {
+      "source": "/tank-vs-tankless-water-heaters-for-tahoe-homes-what-you-should-know",
+      "destination": "/blog/tankless-vs-tank-water-heaters-cold-climates/",
+      "permanent": true
+    },
+    {
+      "source": "/tank-vs-tankless-water-heaters-for-tahoe-homes-what-you-should-know/",
+      "destination": "/blog/tankless-vs-tank-water-heaters-cold-climates/",
+      "permanent": true
+    },
+    {
+      "source": "/do-frozen-pipes-always-burst",
+      "destination": "/blog/what-to-do-when-pipe-freezes/",
+      "permanent": true
+    },
+    {
+      "source": "/do-frozen-pipes-always-burst/",
+      "destination": "/blog/what-to-do-when-pipe-freezes/",
+      "permanent": true
+    },
+    {
+      "source": "/how-much-does-plumbing-cost",
+      "destination": "/blog/what-affects-plumbing-costs-truckee/",
+      "permanent": true
+    },
+    {
+      "source": "/how-much-does-plumbing-cost/",
+      "destination": "/blog/what-affects-plumbing-costs-truckee/",
+      "permanent": true
+    }
   ]
 }
