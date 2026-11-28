@@ -31,3 +31,26 @@ reusing the existing `brimercon-astro` project's preview URLs, keeping staging
 fully separate from the likely production target. Vercel Authentication
 (Deployment Protection) enabled on all deployments; no custom domain. Baseline
 deployment of `cursor/astro-rebuild-d8c5` @ `ef6838c` is READY.
+
+## 2026-11-28: Title and H1 sign-off, town title pattern, water heaters title
+
+Milton reviewed the live-versus-rebuild title comparison (50 of 53 titles, 37
+descriptions and 17 H1s differ) and approved the rebuilt titles and H1s, with the
+goal that they do the most work for SEO and answer engines. This lifts two earlier
+holds: the homepage title/H1 freeze (PLAN.md rule in 3c) and the Homewood
+"do not retarget" hold (PLAN.md rule 8). Homewood no longer needs protecting as the
+accidental landing page for `emergency plumber truckee`, because
+`/services/emergency-plumber/` now exists.
+
+Two changes made with that approval:
+
+- Town and Martis Valley titles: `{Town}, CA Plumber | Water Heaters, Gas & Leak Repair`
+  via `townTitle()` in `src/data/towns.ts`. Restores ", CA" (`plumber truckee ca` had
+  63 impressions, 18 to 26 Aug 2026) and keeps every title at 60 characters or fewer;
+  long names take a shorter service tail.
+- Water heaters title: `Water Heater Repair, Installation & Replacement | Truckee`.
+  The previous title had dropped "Repair", which the live title carried.
+
+Also on this date: lead email goes out from `website@brimerplumbing.com` to
+`service@brimerplumbing.com`. A first test sent from `service@` to itself was accepted
+by Google but skipped the inbox; the second, from `website@`, landed.
