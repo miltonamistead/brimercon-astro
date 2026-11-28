@@ -10,6 +10,7 @@
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import FirstScreen from "@/components/FirstScreen.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ReviewsStrip from "@/components/ReviewsStrip.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
@@ -69,6 +70,7 @@ const crumbs = [
     areaLabel={`Serving ${town.name} and nearby communities`}
     areaHref="/service-areas/"
     intro={content.lede}
+    formHref="#lead-form"
   />
 
   <TownHero src={`/images/areas/${town.slug}-hero.webp`} alt={`${town.name}, California`} />
@@ -130,6 +132,8 @@ const crumbs = [
 
   <Faq heading={content.headings.faqs} faqs={content.faqs} />
 
+  <RequestFormSection townContext={town.slug} townValue={town.name} />
+
   <section class="section section--soft">
     <div class="wrap town-cta">
       <h2>{content.headings.cta}</h2>
@@ -139,7 +143,7 @@ const crumbs = [
           <span>Call {site.phoneDisplay}</span>
         </a>
       </p>
-      <p class="first-screen__form-link"><a href="/request-service/">Or send a service request</a></p>
+      <p class="first-screen__form-link"><a href="#lead-form">Or send a service request</a></p>
       <p>
         Ask about <a href="/membership/">Brimer membership</a>: preferred pricing and
         regular checkups that catch small issues before they become expensive ones.

@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import FirstScreen from "@/components/FirstScreen.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
 import Schema from "@/components/Schema.astro";
@@ -44,6 +45,7 @@ const expectations = [
   <FirstScreen
     h1="Our services"
     intro="Built for mountain homes in Truckee and North Lake Tahoe: disciplined diagnostics, clean execution, and clear communication."
+    formHref="#lead-form"
   />
 
   <section class="section section--tight-after-hero">
@@ -84,6 +86,8 @@ const expectations = [
 
   <EmergencyBand heading="Tell us what is happening at your Tahoe home" />
 
+  <RequestFormSection soft />
+
   <section class="section">
     <div class="wrap">
       <h2>Book a plumber in Truckee or Tahoe City</h2>
@@ -93,7 +97,7 @@ const expectations = [
           <span>Call {site.phoneDisplay}</span>
         </a>
       </p>
-      <p class="first-screen__form-link"><a href="/request-service/">Or send a service request</a></p>
+      <p class="first-screen__form-link"><a href="#lead-form">Or send a service request</a></p>
     </div>
   </section>
 </Base>

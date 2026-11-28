@@ -15,6 +15,7 @@
  */
 import Base from "@/layouts/Base.astro";
 import VideoHero from "@/components/VideoHero.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import ReviewsStrip from "@/components/ReviewsStrip.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
@@ -139,7 +140,7 @@ const faqs = HOME_FAQS.map((question) => allFaqs.find((faq) => faq.question === 
 <Base title={title} description={description}>
   <Schema slot="head" nodes={[plumberSchema(), faqSchema(faqs)]} />
 
-  <VideoHero />
+  <VideoHero formHref="#lead-form" />
 
   <section class="section">
     <div class="wrap">
@@ -263,6 +264,8 @@ const faqs = HOME_FAQS.map((question) => allFaqs.find((faq) => faq.question === 
 
   <Faq heading="Common plumbing questions" faqs={faqs} />
 
+  <RequestFormSection soft />
+
   <section class="section section--deep">
     <div class="wrap">
       <h2>Talk to a Truckee plumber today</h2>
@@ -281,7 +284,7 @@ const faqs = HOME_FAQS.map((question) => allFaqs.find((faq) => faq.question === 
           <span>Call {site.phoneDisplay}</span>
         </a>
       </p>
-      <p class="first-screen__form-link"><a href="/request-service/">Or send a service request</a></p>
+      <p class="first-screen__form-link"><a href="#lead-form">Or send a service request</a></p>
       <p class="nap-line">
         <strong>{site.name}</strong>, {napOneLine()}. {site.hoursLabel}.
       </p>

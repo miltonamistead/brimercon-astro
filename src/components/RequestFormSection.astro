@@ -1,0 +1,27 @@
+---
+// The lead form as its own section near the bottom of a page (Milton, 2026-11-28).
+// Live carries a form on the homepage and on every service and town page; this puts
+// the short form back on those pages so nobody has to leave the page to send a request.
+// Calling stays the primary action: the section sits low on the page, and the link
+// under each call button jumps here (#lead-form) rather than to /request-service/.
+import LeadForm from "@/components/LeadForm.astro";
+
+interface Props {
+  heading?: string;
+  /** Alternate the background with the neighbouring sections. */
+  soft?: boolean;
+  serviceContext?: string;
+  townContext?: string;
+  /** Prefills the town field on a town page. */
+  townValue?: string;
+}
+
+const { heading = "Send a service request", soft = false, serviceContext, townContext, townValue } = Astro.props;
+---
+
+<section class={soft ? "section section--soft" : "section"}>
+  <div class="wrap">
+    <h2>{heading}</h2>
+    <LeadForm serviceContext={serviceContext} townContext={townContext} townValue={townValue} />
+  </div>
+</section>

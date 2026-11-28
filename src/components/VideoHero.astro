@@ -15,6 +15,12 @@ import { site, trustPoints } from "@/data/site";
 import { ratingSummary } from "@/data/reviews";
 import Stars from "@/components/Stars.astro";
 
+interface Props {
+  /** Where the link under the call button goes. The homepage points it at its own form. */
+  formHref?: string;
+}
+const { formHref = "/request-service/" } = Astro.props;
+
 const rating = ratingSummary();
 
 // site.afterHoursLine stays the single source of the sentence; splitting on the
@@ -54,7 +60,7 @@ const [beforePhone, afterPhone] = site.afterHoursLine.split(site.phoneDisplay);
       <span aria-hidden="true">&#9742;</span>
       <span>Call {site.phoneDisplay}</span>
     </a>
-    <a class="video-hero__form-link" href="/request-service/" data-fs="form-link">Or send a service request</a>
+    <a class="video-hero__form-link" href={formHref} data-fs="form-link">Or send a service request</a>
   </div>
 </section>
 

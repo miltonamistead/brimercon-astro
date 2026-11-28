@@ -10,6 +10,7 @@ import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import FirstScreen from "@/components/FirstScreen.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ReviewsStrip from "@/components/ReviewsStrip.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
@@ -78,7 +79,7 @@ const articles = (serviceArticles[service.slug] ?? [])
 
   <Breadcrumbs crumbs={crumbs} />
 
-  <FirstScreen h1={service.h1} intro={service.summary} />
+  <FirstScreen h1={service.h1} intro={service.summary} formHref="#lead-form" />
 
   {
     service.updated && (
@@ -235,6 +236,8 @@ const articles = (serviceArticles[service.slug] ?? [])
       </div>
     </section>
   )}
+
+  <RequestFormSection serviceContext={service.slug} />
 
   <section class="section section--soft">
     <div class="wrap">
