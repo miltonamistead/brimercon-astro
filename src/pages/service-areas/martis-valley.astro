@@ -14,9 +14,10 @@ import ReviewsStrip from "@/components/ReviewsStrip.astro";
 import Faq from "@/components/Faq.astro";
 import Schema from "@/components/Schema.astro";
 import { site } from "@/data/site";
+import { townTitle } from "@/data/towns";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
-const title = "Martis Valley Plumber | Water Heaters, Gas Lines & Leak Repair | Brimer Plumbing";
+const title = townTitle("Martis Valley");
 const description = `Plumbing service for Martis Camp, Lahontan, Northstar, Schaffer's Mill, Gray's Crossing and Old Greenwood. Call ${site.phoneDisplay}.`;
 
 const crumbs = [

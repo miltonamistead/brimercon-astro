@@ -64,7 +64,7 @@ export const services: Service[] = [
     slug: "water-heaters",
     name: "Water Heaters",
     shortName: "Water heaters",
-    title: "Water Heater Installation & Replacement | Truckee & Tahoe",
+    title: "Water Heater Repair, Installation & Replacement | Truckee",
     description:
       "Water heater repair, replacement, and installation in Truckee and North Lake Tahoe. Tank and tankless sized for altitude. Call 530-587-0733.",
     h1: "Water heater repair and installation in Truckee and North Lake Tahoe",

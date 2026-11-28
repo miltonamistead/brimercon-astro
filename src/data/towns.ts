@@ -65,5 +65,20 @@ export function townName(slug: string): string {
   return bySlug.get(slug)?.name ?? slug;
 }
 
+/**
+ * Page title for a town or area page (Milton, 2026-11-28). Leads with the place and
+ * ", CA" because "plumber truckee ca" is a real Search Console query, then lists the
+ * services. Google cuts titles near 60 characters, so a long place name takes the
+ * longest service tail that still fits rather than being truncated mid-word.
+ */
+const TITLE_MAX = 60;
+const TITLE_TAILS = ["Water Heaters, Gas & Leak Repair", "Water Heaters & Gas Lines", "Brimer Plumbing"];
+
+export function townTitle(name: string): string {
+  const head = `${name.replace(" / ", "/")}, CA Plumber`;
+  const tail = TITLE_TAILS.find((t) => `${head} | ${t}`.length <= TITLE_MAX) ?? TITLE_TAILS[TITLE_TAILS.length - 1];
+  return `${head} | ${tail}`;
+}
+
 /** Town names for the lead form's location field (audit H3: all 24, plus free text). */
 export const townNames: string[] = towns.map((town) => town.name);

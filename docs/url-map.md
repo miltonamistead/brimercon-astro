@@ -5,8 +5,8 @@ Source: `docs/crawl/`, regenerated read-only with `npm run crawl` on 2026-09-19 
 Rules applied here:
 
 - Same path string for every live URL. Trailing slash always. Canonical `https://www.brimercon.com/<path>`.
-- Titles were rewritten during the rebuild (52 of 53 live titles differ; audit 2026-11-28), not preserved by default, and sign-off is pending. H1 changes only where `docs/source/2026-08-31_website_seo_for_rebuild.md` calls for one.
-- **The homepage keeps its live title, H1 and body copy** (it ranks position 1 for `truckee plumber`); dash cleanup is the only permitted edit. Service and town copy may be rewritten only after Milton approves the golden pages. See `PLAN.md` §3c.
+- Titles were rewritten during the rebuild (52 of 53 live titles differ; audit 2026-11-28), not preserved by default. Milton approved the rewritten titles and H1s on 2026-11-28, including the homepage and Homewood, with two changes: town titles follow `townTitle()` in `src/data/towns.ts` ("{Town}, CA Plumber | ..."), and the water heaters title leads with Repair (`docs/decisions-log.md`). Rows below that say "keep title" or "do not retarget" predate that decision. H1 changes only where `docs/source/2026-08-31_website_seo_for_rebuild.md` calls for one.
+- The homepage was originally frozen to its live title, H1 and body copy (position 1 for `truckee plumber` on 98 impressions and 0 clicks, 18 to 26 Aug 2026). That freeze was lifted on 2026-11-28; the rebuilt title and H1 ship. Service and town copy may be rewritten only after Milton approves the golden pages. See `PLAN.md` §3c.
 - No new town URLs. No out-of-area place names. No public prices.
 - Status column is filled in by the executor (✅ built and parity-checked by `scripts/qa-links.mjs`).
 
