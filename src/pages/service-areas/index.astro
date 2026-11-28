@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import FirstScreen from "@/components/FirstScreen.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
 import TownLink from "@/components/TownLink.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
 import ReviewsStrip from "@/components/ReviewsStrip.astro";
@@ -36,6 +37,7 @@ const groupHeadings: Record<string, string> = {
     areaLabel={`${towns.length} communities around Truckee and North Lake Tahoe`}
     areaHref="#areas"
     intro="From Donner Summit down to the west shore, and everywhere between."
+    formHref="#lead-form"
   />
 
   <section class="section section--tight-after-hero" id="areas">
@@ -73,6 +75,8 @@ const groupHeadings: Record<string, string> = {
 
   <EmergencyBand heading="Not sure if we come to you" />
 
+  <RequestFormSection soft />
+
   <section class="section">
     <div class="wrap">
       <h2>Do not see your town</h2>
@@ -86,7 +90,7 @@ const groupHeadings: Record<string, string> = {
           <span>Call {site.phoneDisplay}</span>
         </a>
       </p>
-      <p class="first-screen__form-link"><a href="/request-service/">Or send a service request</a></p>
+      <p class="first-screen__form-link"><a href="#lead-form">Or send a service request</a></p>
     </div>
   </section>
 

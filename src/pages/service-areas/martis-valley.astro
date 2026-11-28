@@ -7,6 +7,7 @@
  */
 import Base from "@/layouts/Base.astro";
 import FirstScreen from "@/components/FirstScreen.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import TownLink from "@/components/TownLink.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
@@ -72,6 +73,7 @@ const faqs = [
     areaLabel="Martis Camp, Lahontan, Northstar and the valley clubs"
     areaHref="/service-areas/"
     intro="Estate-scale plumbing for the valley's gated communities and resort neighborhoods."
+    formHref="#lead-form"
   />
 
   <section class="section section--tight-after-hero">
@@ -157,6 +159,8 @@ const faqs = [
 
   <Faq heading="Martis Valley plumbing questions" faqs={faqs} />
 
+  <RequestFormSection townContext="martis-valley" />
+
   <section class="section section--soft">
     <div class="wrap town-cta">
       <h2>Call before the next freeze</h2>
@@ -166,7 +170,7 @@ const faqs = [
           <span>Call {site.phoneDisplay}</span>
         </a>
       </p>
-      <p class="first-screen__form-link"><a href="/request-service/">Or send a service request</a></p>
+      <p class="first-screen__form-link"><a href="#lead-form">Or send a service request</a></p>
       <p>{site.hoursLabel}. {site.afterHoursLine}</p>
     </div>
   </section>
