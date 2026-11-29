@@ -15,8 +15,10 @@ interface Props {
   /** Prefills the town field on a town page. */
   townValue?: string;
   heading?: string;
+  /** Plan sign-up on a membership page: notes become optional and the button names the plan. */
+  plan?: string;
 }
-const { serviceContext, townContext, townValue, heading } = Astro.props;
+const { serviceContext, townContext, townValue, heading, plan } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
@@ -44,8 +46,12 @@ const path = Astro.url.pathname;
     </div>
 
     <div class="field">
-      <label for="lf-message">What is wrong?</label>
-      <textarea id="lf-message" name="message" rows="4" required></textarea>
+      {plan ? (
+        <label for="lf-message">Anything we should know? <span class="field__optional">optional</span></label>
+      ) : (
+        <label for="lf-message">What is wrong?</label>
+      )}
+      <textarea id="lf-message" name="message" rows={plan ? 3 : 4} required={!plan}></textarea>
     </div>
 
     <div class="field">
@@ -72,7 +78,7 @@ const path = Astro.url.pathname;
       <input id="lf-company" name="company_website" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
-    <button class="btn-submit" type="submit">Send request</button>
+    <button class="btn-submit" type="submit">{plan ? `Request ${plan}` : "Send request"}</button>
     <p class="lead-form__note">
       Prefer to talk? Call <a href={site.phoneHref}>{site.phoneDisplay}</a>. {site.afterHoursLine.replace(`Call ${site.phoneDisplay} any time. `, "")}
     </p>

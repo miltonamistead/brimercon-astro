@@ -88,8 +88,13 @@ export function validate(input: LeadInput): Validation {
   const phone = normalisePhone(phoneRaw);
   if (!phone) errors.phone = "Please enter a phone number we can call you back on.";
 
+  // A membership request (service_context ending in "membership") is a sign-up, not a
+  // problem report, so the message is optional there (Milton, 2026-11-28).
+  const isMembership = /membership$/i.test(str(input.service_context));
   const message = str(input.message);
-  if (message.length < 5 || message.length > 3000) errors.message = "Please tell us briefly what is wrong.";
+  if (message.length > 3000 || (!isMembership && message.length < 5)) {
+    errors.message = "Please tell us briefly what is wrong.";
+  }
 
   const email = str(input.email);
   if (email && (email.length > 200 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) {
@@ -187,16 +192,19 @@ async function deliverEmail(lead: LeadRecord): Promise<DeliveryResult> {
   const replyTo = lead.email || fallbackReplyTo;
   const endpoint = process.env.RESEND_API_URL?.trim() || "https://api.resend.com/emails";
 
+  const plan = lead.serviceContext && /membership$/i.test(lead.serviceContext) ? lead.serviceContext : null;
   const lines = [
+    ...(plan ? [`Plan:    ${plan}`, ""] : []),
     `Name:    ${lead.name}`,
     `Phone:   ${lead.phoneRaw} (${lead.phone})`,
     `Email:   ${lead.email ?? "not given"}`,
     `Town:    ${lead.town ?? "not given"}`,
     `Address: ${lead.address ?? "not given"}`,
     "",
-    "What is wrong:",
-    lead.message,
+    plan ? "Notes:" : "What is wrong:",
+    lead.message || "none",
     "",
+    ...(lead.serviceContext && !plan ? [`Service: ${lead.serviceContext}`] : []),
     `Page:    ${lead.sourcePath}`,
     `Lead id: ${lead.id}`,
     `Time:    ${lead.receivedAt}`,
@@ -212,7 +220,9 @@ async function deliverEmail(lead: LeadRecord): Promise<DeliveryResult> {
           to: [to],
           ...(process.env.LEAD_CC_EMAIL?.trim() ? { cc: [process.env.LEAD_CC_EMAIL.trim()] } : {}),
           reply_to: replyTo,
-          subject: `New service request - ${lead.town ?? "Tahoe/Truckee"} - ${lead.name}`,
+          subject: plan
+            ? `Membership request - ${plan.replace(/ membership$/i, "")} - ${lead.name}`
+            : `New service request - ${lead.town ?? "Tahoe/Truckee"} - ${lead.name}`,
           text: lines.join("\n"),
         }),
       }),
