@@ -79,7 +79,7 @@ export const townContent: Record<string, TownContent> = {
           "Tankless suits Truckee homes that sit empty between visits, because there is no standby loss while nobody is there, and it suits houses with several bathrooms drawing at once. The catch is that cold inlet water and altitude both cut effective output below the sea-level rating on the box.",
           "We size for the fixture count and flow the house really has, confirm Southwest Gas can feed the unit, and test output at several draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair after freeze and thaw damage",
@@ -127,6 +127,7 @@ export const townContent: Record<string, TownContent> = {
           "Running toilets, dripping faucets, failing shutoff valves and slow drains are the everyday work, and in Truckee they turn up in systems ranging from turn-of-the-century plumbing in the Historic District to modern PEX in newer builds along Prosser Heights and Sierra Meadows.",
           "Sewer collection is handled by Truckee Sanitary District, with regional treatment by the Tahoe-Truckee Sanitation Agency. When a drain problem turns out to sit at the lateral connection to the TSD main rather than inside the house, we work out where the boundary falls and help you coordinate the next step instead of digging first.",
         ],
+        link: { label: "More on drain cleaning", href: "/services/drain-cleaning/" },
       },
     ],
     headings: {

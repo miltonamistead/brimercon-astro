@@ -634,7 +634,7 @@ export const services: Service[] = [
           "We clear drains inside the home and diagnose blockages out to the lateral connection. If the problem turns out to be in the sewer lateral to the street, we will show you what the camera found and help you find the right specialist rather than selling you a fix we are not built for.",
       },
     ],
-    related: ["kitchen-bath-plumbing", "appliance-installation", "frozen-burst-pipes"],
+    related: ["kitchen-bath-plumbing", "appliance-installation", "frozen-burst-pipes", "emergency-plumber"],
   },
   {
     slug: "leak-detection",
@@ -803,7 +803,7 @@ export const services: Service[] = [
           "Yes, once the situation is safe. If you smell gas, leave the house first and call Southwest Gas at 1-877-860-6020 or 911 from outside. After the utility has made it safe, we pressure test the line to find the section and check each joint before the line goes back in service.",
       },
     ],
-    related: ["smart-leak-shutoff", "frozen-burst-pipes", "kitchen-bath-plumbing", "repiping"],
+    related: ["smart-leak-shutoff", "frozen-burst-pipes", "kitchen-bath-plumbing", "repiping", "emergency-plumber"],
   },
   {
     slug: "emergency-plumber",
@@ -1012,7 +1012,7 @@ export const services: Service[] = [
           "Shutting the main off yourself is exactly right. Beyond that, a repair clamp can slow a pinhole leak temporarily, but a proper repair needs the pipe cut back to sound material and joined correctly, especially with freeze-weakened pipe. A bad repair fails at the next cold snap. Call 530-587-0733 and we will do it once, properly.",
       },
     ],
-    related: ["frozen-burst-pipes", "water-heaters", "gas-services"],
+    related: ["frozen-burst-pipes", "water-heaters", "gas-services", "leak-detection"],
   },
   {
     slug: "frozen-burst-pipes",
@@ -1183,7 +1183,7 @@ export const services: Service[] = [
           "You usually find out from the damage, not the pipe. Look for water stains spreading across drywall, paint or flooring that bubbles or bulges, a musty smell in one room, and a water meter that keeps turning when every fixture is off. If any of those show up, shut the main if you can reach it and call 530-587-0733. Finding the split early is the difference between a plumbing repair and a restoration job.",
       },
     ],
-    related: ["winterization", "smart-leak-shutoff", "water-heaters", "gas-services"],
+    related: ["winterization", "smart-leak-shutoff", "water-heaters", "gas-services", "emergency-plumber", "leak-detection"],
     updated: "2026-10-29",
   },
   {
@@ -1348,7 +1348,7 @@ export const services: Service[] = [
           "Yes, and doing it during other work is the economical time. We run a properly sized, capped, and tested stub to where the future appliance will go, permitted and documented. When you are ready for the fireplace or grill, the hard part is already done.",
       },
     ],
-    related: ["water-heaters", "appliance-installation", "frozen-burst-pipes"],
+    related: ["water-heaters", "tankless-water-heaters", "appliance-installation", "frozen-burst-pipes", "emergency-plumber"],
     updated: "2026-10-22",
   },
   {
@@ -1446,7 +1446,7 @@ export const services: Service[] = [
           "Yes. Rough-in, relocations, and finish connections, coordinated with your builder’s schedule.",
       },
     ],
-    related: ["appliance-installation", "water-heaters", "smart-leak-shutoff"],
+    related: ["appliance-installation", "water-heaters", "smart-leak-shutoff", "drain-cleaning", "repiping"],
   },
   {
     slug: "appliance-installation",
@@ -1645,7 +1645,7 @@ export const services: Service[] = [
           "Yes. The monitor catches problems fast, but draining and winterizing removes the water that would do the damage. The two together are the strongest protection for a second home.",
       },
     ],
-    related: ["frozen-burst-pipes", "water-heaters", "kitchen-bath-plumbing"],
+    related: ["frozen-burst-pipes", "water-heaters", "kitchen-bath-plumbing", "leak-detection", "winterization"],
   },
   {
     slug: "repiping",

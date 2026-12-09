@@ -14,13 +14,11 @@ const adapter = process.env.VERCEL ? vercel() : node({ mode: "standalone" });
 // Never indexed, never in a sitemap — even after a production swap.
 const NEVER_INDEX = new Set(["/thank-you/", "/404/"]);
 
-// Blog posts linked from service pages but deliberately not on the blog hub
-// (src/pages/blog/index.astro): they stay out of the sitemap too, so the hub
-// and the sitemap agree on which posts are listed.
-const SITEMAP_EXCLUDED = new Set([
-  "/blog/frozen-pipe-prevention-checklist-tahoe/",
-  "/blog/what-affects-plumbing-costs-truckee/",
-]);
+// Blog posts kept off the blog hub (src/pages/blog/index.astro) stay linked from service
+// pages and are indexable, so they belong in the sitemap like every other indexable page
+// (SEO audit, 2026-12-09: both were earning impressions while missing from the sitemap).
+// Add a path here only if the page is also noindexed.
+const SITEMAP_EXCLUDED = new Set([]);
 
 export default defineConfig({
   site: canonicalOrigin,
