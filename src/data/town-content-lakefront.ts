@@ -38,7 +38,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless suits homes that sit empty between visits because there is no standby loss while nobody is there, and it suits cabins and condos where a tank would eat storage space. The catch is that cold inlet water and altitude both cut effective output below the sea-level rating on the box.",
           "We size for the fixture count and flow the house really has, confirm the gas supply can feed the unit, and test output at several draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair near Brockway's oldest homes",
@@ -157,7 +157,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units are well suited to Tahoe Vista's vacation and second-home use patterns. They eliminate standby heat loss during weeks of vacancy and deliver hot water on demand when the home is occupied. At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings, so sizing has to be done for the conditions, not the box.",
           "We size the unit for the home's actual fixture count and flow demands at altitude, confirm gas supply capacity, and test output across multiple draw points before the job is complete.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair for Southwest Gas customers",
@@ -276,7 +276,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units are a practical fit for Carnelian Bay's second-home use pattern. They eliminate standby heat loss during months of vacancy and deliver hot water on demand when the family arrives. The shoulder seasons carry their own logic: temperatures can still drop below freezing while homes sit vacant between ski season and summer use, so a system with no tank sitting idle is simply less exposed.",
           "At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings. We size for the fixture count and flow the house really has and test output across multiple draw points before the job is complete.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair in mountain winter cycles",
@@ -324,6 +324,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Running toilets, dripping faucets, failing shutoff valves and slow drains are the everyday work, and in Carnelian Bay they turn up across housing that spans modest cabins to lakefront estates.",
           "Sewer collection is managed by NTPUD, with regional treatment by the Tahoe-Truckee Sanitation Agency. When a drain or sewer problem turns out to sit at the lateral connection to the NTPUD main rather than inside the house, we work out where the boundary falls and help you coordinate the next step.",
         ],
+        link: { label: "More on drain cleaning", href: "/services/drain-cleaning/" },
       },
     ],
     headings: {
@@ -395,7 +396,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units are well suited to Dollar Point's second-home use pattern and its popularity in both winter and summer. They eliminate standby heat loss during weeks of vacancy and deliver hot water on demand when the family arrives for ski season or the beach season.",
           "At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings. We size for the home's actual fixture count and flow demands, confirm gas supply capacity, and test output across multiple draw points before the job is complete.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair on the peninsula",
@@ -514,7 +515,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units are a practical fit for Agate Bay's vacation and second-home use patterns. They eliminate standby heat loss during periods of vacancy and deliver hot water on demand when the home is occupied. In the compact 1950s cabins, a properly sized tankless unit can also free up storage area.",
           "At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings. Sizing is done for the fixture count and flow the home really has at altitude, the gas supply is confirmed, and output is tested across multiple draw points before the job is complete.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair on older Agate Bay piping",
@@ -633,7 +634,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units are a strong fit for Donner Lake's seasonal use pattern. They eliminate standby heat loss during weeks of vacancy and deliver hot water on demand when the family arrives. Cold inlet water and altitude both cut effective output below the sea-level rating on the box, so sizing has to be done for the conditions.",
           "We size the unit for the home's actual fixture count and flow demands at altitude, confirm Southwest Gas can feed the unit, and test output at several draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair in Donner Lake winters",
@@ -752,7 +753,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units are well suited to Homewood's second-home use pattern. They eliminate standby heat loss during weeks of vacancy and deliver hot water on demand when the family arrives. At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings.",
           "We size the unit for the home's actual fixture count and flow demands at altitude, confirm gas supply capacity, and test output across multiple draw points before the job is complete.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair in aging Homewood systems",
@@ -871,7 +872,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tahoma's mix of year-round and seasonal households makes tankless worth sizing carefully. For the seasonal homes, tankless eliminates standby heat loss during months of vacancy. For the year-round homes with several bathrooms drawing at once, the same unit has to deliver real simultaneous flow at altitude.",
           "At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings. We size for the fixture count and flow the house really has, confirm gas supply capacity, and test output across multiple draw points before the job is complete.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair in older Tahoma systems",
@@ -990,7 +991,7 @@ export const townContentLakefront: Record<string, TownContent> = {
           "Tankless units can be a strong fit for Meeks Bay's heavily seasonal use pattern. They eliminate standby heat loss during weeks or months of vacancy and deliver hot water on demand when the family arrives. Propane-fired tankless units are readily available from major manufacturers.",
           "At this elevation, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings, and proper configuration for propane fuel and high altitude is essential to performance and safety. We size for the fixture count and flow the house really has and test output across multiple draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Propane line repair in Meeks Bay",

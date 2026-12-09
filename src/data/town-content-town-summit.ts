@@ -39,7 +39,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Tankless suits the family side of Glenshire life in one specific way: households that draw several fixtures at once can stop paying to keep a tank hot around the clock. The catch is that cold inlet water and altitude both cut effective output below the sea-level rating on the box.",
           "We size for the fixture count and flow the house really has and confirm Southwest Gas can feed the unit before anything is ordered. For a family home that runs dishwashers, laundry and showers in the same evening, that sizing step is what makes the difference.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas lines in Glenshire's 1970s originals",
@@ -158,7 +158,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Tankless suits rental homes because there is no standby loss while the place sits between guests, and it suits the bigger homes with several bathrooms drawing at once during peak season. The catch is that cold inlet water and altitude both cut effective output below the sea-level rating.",
           "We size for the fixture count and flow the house really has and confirm Southwest Gas can feed the unit. For an owner running a short-term rental, the win is hot water that does not run out on a full-house weekend and a unit that costs nothing while the place is empty.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair for Tahoe City's rental homes",
@@ -206,6 +206,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Running toilets, dripping faucets, failing shutoff valves and slow drains are the everyday work, and in Tahoe City they turn up from mid-century cabins to remodeled estates.",
           "Water and sewer service comes from Tahoe City Public Utility District, which sources water from 14 groundwater wells and manages sewer collection, with regional treatment by the Tahoe-Truckee Sanitation Agency. When a drain problem turns out to sit at the lateral connection to the TCPUD main rather than inside the house, we work out where the boundary falls and help you coordinate the next step.",
         ],
+        link: { label: "More on drain cleaning", href: "/services/drain-cleaning/" },
       },
     ],
     headings: {
@@ -277,7 +278,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Tankless suits the summit pattern: cabins that sit empty for weeks lose nothing to standby, and when the family does arrive, a properly sized unit keeps up with several bathrooms drawing at once. The sizing has to account for propane fuel and for inlet water that is far colder than the box rating assumes.",
           "We size for the fixture count and flow the house really has and confirm the propane supply and pressure can feed the unit. For a second home with long empty stretches, no standby loss through the shoulder months is the whole point.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Propane line repair at 7,000 feet",
@@ -396,7 +397,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Soda Springs cabins see intense use in winter and sit quiet the rest of the year, which is exactly the pattern tankless suits: no standby loss through the empty months, and full output when the house is full of skiers. The catch is that cold inlet water and altitude both cut effective output below the sea-level rating on the box.",
           "We size for the fixture count and flow the cabin really has and confirm the propane supply and pressure can feed the unit. Before winter vacancy, confirm adequate propane tank levels so the heating system can maintain minimum temperatures through the season.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Propane line repair in heavy snow country",
@@ -515,7 +516,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Norden homes sit empty for long stretches, which is exactly the pattern tankless suits: no standby loss through the vacant months, and full output when the house is full. The sizing has to account for propane fuel and for inlet water far colder than the box rating assumes.",
           "We size for the fixture count and flow the home really has and confirm the propane supply and pressure can feed the unit. Before winter vacancy, confirm adequate propane tank levels so the heating system can maintain minimum temperatures through the season.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Propane line repair when the road is buried",
@@ -563,6 +564,7 @@ export const townContentTownSummit: Record<string, TownContent> = {
           "Running toilets, dripping faucets, failing shutoff valves and slow drains are the everyday work, and in Norden they turn up from simple corridor cabins to larger Village homes.",
           "Norden's water and sewer run through the Donner Summit Public Utility District: drinking water from Lake Angela, treatment at the plant on Sherritt Lane over in Soda Springs. If a drain problem turns out to live at the lateral connection to the DSPUD main rather than inside the home, we pin down where the boundary falls and help you line up the next step.",
         ],
+        link: { label: "More on drain cleaning", href: "/services/drain-cleaning/" },
       },
     ],
     headings: {

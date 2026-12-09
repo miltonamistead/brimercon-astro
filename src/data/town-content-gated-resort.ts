@@ -36,7 +36,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless suits Martis Camp's second-home pattern because there is no standby loss while nobody is in residence, and it delivers hot water on demand when the family arrives. The catch is the same across the community: cold inlet water and altitude-adjusted combustion cut effective output below the sea-level rating on the box.",
           "Estate-scale homes with high simultaneous demand across multiple bathrooms and guest wings need careful sizing to perform reliably. We size for actual simultaneous demand at the home's elevation, confirm Southwest Gas can feed the unit, and test output at several draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair and the Schaffer Mill Road gatehouse",
@@ -156,7 +156,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless fits Lahontan's seasonal pattern: no standby loss during extended vacancy, hot water on demand when the family arrives. For larger estate homes with high simultaneous demand across multiple bathrooms and guest wings, a properly sized system handles the load without running short.",
           "At this elevation, cold inlet water and altitude-adjusted combustion still require careful sizing to perform reliably. We size for actual simultaneous demand, confirm gas supply capacity, and test output at multiple draw points.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair in homes built since 1996",
@@ -276,7 +276,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless fits a community with Schaffer's Mill's mix of full-time residents, second-home owners, and vacation rentals: no standby loss during vacancy, hot water on demand when the owner or guests arrive. For custom homes with higher simultaneous demand, properly sized systems handle multiple fixtures at once.",
           "Cold inlet water and altitude-adjusted combustion still require careful sizing. We size for the home's actual fixture demand at elevation, confirm gas supply capacity, and test output at multiple draw points.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair as seasonal wear adds up",
@@ -396,7 +396,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless pulls double duty in Gray's Crossing. For second-home owners it eliminates standby loss during vacancy; for full-time families it delivers continuous hot water without running a large tank around the clock. The lower elevation here means slightly less altitude derating than in higher communities.",
           "Cold inlet water and altitude-adjusted combustion still require careful sizing. We size for the home's fixture count and flow demands, confirm gas supply capacity, and test output across draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair where fireplaces anchor the living room",
@@ -516,7 +516,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless suits Old Greenwood's fractional and seasonal pattern: no standby loss between owner rotations, hot water on demand when the owner or guest arrives. For custom homes with higher simultaneous demand, properly sized systems handle multiple fixtures running at once.",
           "Cold inlet water and altitude-adjusted combustion still require careful sizing. We size for actual simultaneous demand, confirm gas supply capacity, and test output at multiple draw points.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair in timber and stone construction",
@@ -636,7 +636,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless fits Tahoe Donner's seasonal ownership: no standby loss during months of vacancy, hot water on demand when the family arrives. But a unit that performs well at sea level can underdeliver at 7,000 feet without proper sizing and setup, because cold inlet water and high-altitude combustion both cut effective output.",
           "We size for the home's actual simultaneous demand at its elevation, confirm gas supply capacity, and test output at multiple draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "What happens when you call",
@@ -804,7 +804,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless fits Northstar's rental pattern: no standby loss during vacancy, on-demand hot water when guests arrive. For custom homes with high simultaneous demand, properly sized systems handle multiple showers and appliances running at once.",
           "Cold inlet water and altitude-adjusted combustion still require careful sizing. We size for actual simultaneous demand at elevation, confirm gas supply capacity, and test output at multiple draw points.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair across Northstar's six condo associations",
@@ -924,7 +924,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless suits the valley's seasonal pattern, with no standby loss between visits. But cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings, and custom homes with four or more bathrooms plus guest wings need careful sizing to handle simultaneous draw from showers, kitchen fixtures, and laundry without temperature drop.",
           "We size for actual simultaneous demand at the home's elevation, confirm gas supply capacity, and test output at multiple draw points before calling it done.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair under 400 inches of snow",
@@ -1043,7 +1043,7 @@ export const townContentGatedResort: Record<string, TownContent> = {
           "Tankless suits a community where many homes sit vacant between visits, with no standby loss while nobody is there. At canyon elevations, cold inlet water and altitude-adjusted combustion reduce effective output below sea-level ratings.",
           "Sizing has to account for the home's actual simultaneous demand at the specific elevation of the property within the community. We size for that number, confirm gas supply capacity, and test output at multiple draw points.",
         ],
-        link: { label: "More on tankless systems", href: "/services/water-heaters/" },
+        link: { label: "More on tankless water heaters", href: "/services/tankless-water-heaters/" },
       },
       {
         heading: "Gas line repair on the canyon's steep terrain",
