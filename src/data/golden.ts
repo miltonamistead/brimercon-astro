@@ -27,6 +27,7 @@ export const GOLDEN_SERVICE_SLUGS = [
   "appliance-installation",
   "smart-leak-shutoff",
   "repiping",
+  "home-plumbing-inspection",
 ];
 
 // Towns stay deliberately at one. The remaining 23 need a written brief each
