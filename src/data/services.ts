@@ -485,7 +485,7 @@ export const services: Service[] = [
           "You can shut off the main and drain what you can reach, but proper winterization means clearing every line, protecting every trap and fixture, and confirming the water heater is handled. Missed runs are the ones that burst. A professional visit once a year is cheap insurance.",
       },
     ],
-    related: ["frozen-burst-pipes", "smart-leak-shutoff", "water-heaters"],
+    related: ["frozen-burst-pipes", "smart-leak-shutoff", "water-heaters", "home-plumbing-inspection"],
   },
   {
     slug: "drain-cleaning",
@@ -1760,6 +1760,124 @@ export const services: Service[] = [
       },
     ],
     related: ["leak-detection", "frozen-burst-pipes", "kitchen-bath-plumbing"],
+  },
+  {
+    slug: "home-plumbing-inspection",
+    name: "Home Plumbing Inspection",
+    shortName: "Plumbing Inspection",
+    title: "Home Plumbing Inspection for Buyers | Truckee & Tahoe",
+    description:
+      "Home plumbing inspections for new owners and buyers in Truckee and North Lake Tahoe. A licensed plumber walks the house room by room. Call 530-587-0733.",
+    h1: "Home plumbing inspections in Truckee and North Lake Tahoe",
+    summary:
+      "A licensed plumber walks the home room by room and gives you a clear report: what to address, what to plan for, and what is in good shape.",
+    bullets: [
+      "For new owners and buyers in escrow",
+      "Room by room, fixture by fixture",
+      "Gas connections, water heater, hose bibs and valves",
+      "A written report your agent can use",
+    ],
+    body: [
+      "If you just bought a home in Truckee or around North Lake Tahoe, a plumbing inspection is the best first visit you can book. Mountain homes see freeze cycles, long empty stretches and hard water, and the small parts that fail first are easy to miss on a walkthrough. We look at them closely so you know where the house stands before winter decides for you.",
+      "A general home inspection covers the whole house at a high level. Ours is done by licensed plumbers and goes deeper on the plumbing: the shutoff valves under every sink and toilet, supply lines, faucets and drains, tub and shower valves, exterior hose bibs, gas connections at the appliances, and the water heater.",
+      "You get a written report organized by room. Each item is marked Address, Plan or Good, with the recommendation first, so the report reads as a plan for the home rather than a list of problems. If anything needs work, a written estimate follows separately, and there is no pressure on any of it.",
+    ],
+    sections: [
+      {
+        heading: "Plumbing inspection after you buy a Truckee home",
+        copy: "The first months in a new home are the right time to learn its plumbing. Sellers fix what is visible, and a general inspection notes what it can see in a few hours across the whole house. A plumber looking only at the plumbing finds the plastic shutoff valve that will crack in a hard freeze, the hose bib that is not frost free, and the gas connector that is longer than code. Knowing about them now means you handle them on your schedule.",
+      },
+      {
+        heading: "What a home plumbing inspection covers",
+        copy: "We walk the home room by room. In kitchens and bathrooms we check the hot and cold shutoff valves, supply lines, faucets, drains and traps, toilets, and tub and shower valves and diverters. Outside we check every hose bib. On the gas side we look at the connectors and drip legs at each appliance. We look over the water heater and its connections. Items we check that are in good shape go on the report too, so you can see what was covered.",
+      },
+      {
+        heading: "Plumbing inspections for buyers in escrow",
+        copy: "If you are still in escrow, a plumbing inspection gives you specifics before you close. If the general inspection flagged plumbing items, we verify each one in person and tell you what actually needs doing, what can wait, and what was overstated. The report describes the property in neutral terms, so it can be shared with your agent and the other side without becoming a negotiation document.",
+      },
+      {
+        heading: "Plumbing inspections for Tahoe real estate agents",
+        copy: "Agents refer us when a buyer wants a closer look at the plumbing, or when an inspection report raised questions. We coordinate access with you, keep the findings factual and calm, and get the report to your client in plain language. Call 530-587-0733 to set one up for a listing or a buyer.",
+      },
+      {
+        heading: "What you get after the inspection",
+        copy: "A short written report organized by location, with photos of the items that matter. Every finding leads with the recommendation, then the reason. Address means it needs attention now, Plan means it works today but is worth scheduling, and Good means we checked it and it is fine. If you want any of it done, we send a written estimate. You decide what happens next and when.",
+      },
+    ],
+    commonIssues: [
+      {
+        heading: "Plastic shutoff valves under sinks",
+        copy: "Common in older fixtures. Plastic becomes brittle over years of freeze cycles, so we recommend brass quarter turn valves.",
+      },
+      {
+        heading: "Shutoff valves that weep or no longer turn",
+        copy: "Older brass valves stiffen over time. A valve that drips when closed, or will not close, is worth replacing before you need it.",
+      },
+      {
+        heading: "Hose bibs that are not frost free",
+        copy: "A standard hose bib holds water in the wall. At this elevation, a frost free bib of the right length is the better choice.",
+      },
+      {
+        heading: "Gas connectors longer than code",
+        copy: "Flexible gas connectors should be short, with hard pipe run close to the appliance. Long ones are a common finding.",
+      },
+      {
+        heading: "Drip legs that are too short",
+        copy: "The drip leg catches debris and moisture before it reaches a gas appliance. Short ones are easy to bring up to standard.",
+      },
+    ],
+    process: [
+      { step: "You or your agent call", copy: "Call 530-587-0733 and we set a time and arrange access, whether you live there yet or not." },
+      { step: "We walk the home", copy: "Room by room, fixture by fixture, inside and out, including gas connections and the water heater." },
+      { step: "You get the report", copy: "Organized by room, recommendation first, each item marked Address, Plan or Good." },
+      { step: "You decide what is next", copy: "Any work is quoted separately in writing, on your schedule, with no pressure." },
+    ],
+    whyUs: WHY_BRIMER,
+    headings: {
+      commonIssues: "What we find most often in Tahoe homes",
+      process: "How a home plumbing inspection works",
+      whyUs: "Why Truckee buyers call Brimer Plumbing",
+      emergency: "Found a leak after closing",
+      reviews: "What homeowners say about our work",
+      towns: "Inspections across Truckee and North Tahoe",
+      faqs: "Home plumbing inspection questions",
+      related: "Plumbing services new owners ask about",
+      map: "Where we inspect homes around Lake Tahoe",
+    },
+    faqs: [
+      {
+        question: "Who should get a home plumbing inspection?",
+        answer:
+          "Anyone who just bought a home in Truckee or North Lake Tahoe, and buyers in escrow who want more detail than a general inspection gives. It is especially worth it for a second home that will sit empty through part of the winter.",
+      },
+      {
+        question: "How is this different from a general home inspection?",
+        answer:
+          "A general inspector covers the whole house at a high level. We are licensed plumbers looking only at the plumbing and gas connections, fixture by fixture, including the valves and fittings that tend to fail in freeze cycles.",
+      },
+      {
+        question: "Can my real estate agent set up the inspection?",
+        answer:
+          "Yes. Agents often call us directly. We coordinate access with them, and the report describes the property in neutral terms so it can be shared.",
+      },
+      {
+        question: "Can you check plumbing items a home inspector flagged?",
+        answer:
+          "Yes. We verify each flagged item in person and tell you what actually needs doing, what can wait, and what was overstated, in plain language your agent can use.",
+      },
+      {
+        question: "Do you fix things during the inspection?",
+        answer:
+          "The inspection comes first and the report is yours to keep. If anything needs work, we send a written estimate separately. There is no pressure to book it with us.",
+      },
+      {
+        question: "How much does a plumbing inspection cost?",
+        answer:
+          "It is a fixed price, and we tell you what it is when you call to book. Any repair work is quoted separately in writing before anything starts.",
+      },
+    ],
+    related: ["water-heaters", "gas-services", "winterization", "smart-leak-shutoff"],
+    updated: "2026-12-09",
   },
 ];
 
