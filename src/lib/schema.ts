@@ -57,6 +57,7 @@ export function plumberSchema() {
       name: town.name,
       containedInPlace: { "@type": "State", name: "California" },
     })),
+    hasMap: site.mapsUrl,
     sameAs: [site.mapsUrl, site.yelpUrl],
   };
 }

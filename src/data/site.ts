@@ -26,8 +26,11 @@ export const site = {
   country: "US",
   geo: { lat: 39.3613011, lng: -120.1030431 },
   placeId: "ChIJw3M9Pdp6SIERbHPE39fkPN8",
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Brimer+Plumbing&query_place_id=ChIJw3M9Pdp6SIERbHPE39fkPN8",
+  // Google Business Profile CID (the profile's own Maps ID). The ?cid= link is the
+  // profile's canonical Maps URL; the embed uses the same ID so the map shows the listing.
+  cid: "16085983584883864428",
+  mapsUrl: "https://maps.google.com/?cid=16085983584883864428",
+  mapsEmbedUrl: "https://maps.google.com/maps?cid=16085983584883864428&z=11&output=embed",
   // Opens the live Google Maps profile (rating, count and reviews) on desktop and phone.
   googleReviewsUrl:
     "https://www.google.com/maps/search/?api=1&query=Brimer+Plumbing&query_place_id=ChIJw3M9Pdp6SIERbHPE39fkPN8",
