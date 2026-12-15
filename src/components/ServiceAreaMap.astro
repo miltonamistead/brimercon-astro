@@ -6,17 +6,15 @@ interface Props {
 }
 
 const { heading } = Astro.props;
-const embedSrc =
-  "https://www.google.com/maps?q=" +
-  encodeURIComponent("Brimer Plumbing, 10647 Manchester Dr, Truckee, CA 96161") +
-  "&z=11&output=embed";
+// Embeds the Brimer Google Business Profile listing itself, by its CID.
+const embedSrc = site.mapsEmbedUrl;
 ---
 <section class="section">
   <div class="wrap">
     {heading && <h2>{heading}</h2>}
     <div class="map-embed">
       <iframe
-        title="Map of the Brimer Plumbing service area around Truckee and North Lake Tahoe"
+        title="Brimer Plumbing on Google Maps, Truckee and North Lake Tahoe"
         src={embedSrc}
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
