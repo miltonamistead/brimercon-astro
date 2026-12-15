@@ -29,6 +29,12 @@ const robots = noindex || !isIndexable() ? "noindex, nofollow" : "index, follow"
 // any phone link (phone_call_click) and a delivered form lead (generate_lead, fired by
 // LeadForm). The Privacy Notice wording follows the same variable.
 const ga4Id = import.meta.env.PUBLIC_GA4_ID;
+// Google Ads (site.googleAds). Empty id = no Ads tag. With it, the same gtag loader
+// configures Ads too, and phone taps send the call conversion when its label is set.
+const adsId = site.googleAds.id || "";
+const adsCallSendTo =
+  adsId && site.googleAds.callConversionLabel ? `${adsId}/${site.googleAds.callConversionLabel}` : "";
+const tagId = ga4Id || adsId;
 ---
 
 <!doctype html>
@@ -55,25 +61,31 @@ const ga4Id = import.meta.env.PUBLIC_GA4_ID;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <slot name="head" />
     {
-      ga4Id && (
+      tagId && (
         <>
-          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
-          <script is:inline define:vars={{ ga4Id }}>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`} />
+          <script is:inline define:vars={{ ga4Id: ga4Id || "", adsId, adsCallSendTo }}>
             window.dataLayer = window.dataLayer || [];
             window.gtag = function () {
               window.dataLayer.push(arguments);
             };
             window.gtag("js", new Date());
-            window.gtag("config", ga4Id);
+            if (ga4Id) window.gtag("config", ga4Id);
+            if (adsId) window.gtag("config", adsId);
             document.addEventListener("click", function (event) {
               var target = event.target;
               var link = target && target.closest ? target.closest('a[href^="tel:"]') : null;
               if (!link) return;
-              window.gtag("event", "phone_call_click", {
-                link_url: link.getAttribute("href"),
-                page_path: window.location.pathname,
-                transport_type: "beacon",
-              });
+              if (ga4Id) {
+                window.gtag("event", "phone_call_click", {
+                  link_url: link.getAttribute("href"),
+                  page_path: window.location.pathname,
+                  transport_type: "beacon",
+                });
+              }
+              if (adsCallSendTo) {
+                window.gtag("event", "conversion", { send_to: adsCallSendTo, transport_type: "beacon" });
+              }
             });
           </script>
         </>

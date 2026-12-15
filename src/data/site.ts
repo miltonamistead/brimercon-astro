@@ -53,6 +53,17 @@ export const site = {
   priceRange: "$$",
   canonicalOrigin: "https://www.brimercon.com",
 
+  // Google Ads tag (prepared Dec 15, 2026; inert until filled). Leave id empty and no
+  // Ads tag loads. Once the Ads account exists, paste its tag ID ("AW-" and digits) and
+  // the two conversion labels from Google Ads > Goals > Conversions. A tap on any phone
+  // link counts as a call conversion; a delivered service request counts as a lead.
+  // The site keeps showing 530-587-0733 only: no forwarding-number swap on the site.
+  googleAds: {
+    id: "",
+    callConversionLabel: "",
+    leadConversionLabel: "",
+  },
+
   // Licence line for the footer. No Nevada sentence: the audit removed the exclusion
   // wording from customer copy in favour of naming the towns actually served.
   cslbLine: "CA CSLB License #: 1149344",

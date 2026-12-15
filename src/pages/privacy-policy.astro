@@ -10,6 +10,7 @@ const title = "Privacy Notice | Brimer Plumbing";
 const description =
   "How Brimer Plumbing collects, uses, and shares information when you visit the site, contact us, or request plumbing service.";
 const analyticsEnabled = Boolean(import.meta.env.PUBLIC_GA4_ID);
+const adsEnabled = Boolean(site.googleAds.id);
 ---
 
 <Base title={title} description={description}>
@@ -56,10 +57,13 @@ const analyticsEnabled = Boolean(import.meta.env.PUBLIC_GA4_ID);
 
       <h2>Cookies and analytics</h2>
       {
-        analyticsEnabled ? (
+        analyticsEnabled || adsEnabled ? (
           <p>
-            We use Google Analytics to understand how visitors use the site. It may collect pages visited, time on
-            site, and general location. You can control cookies through your browser settings.
+            {analyticsEnabled && "We use Google Analytics to understand how visitors use the site. "}
+            {adsEnabled &&
+              "We use Google Ads to measure whether someone who reached us from one of our ads called or sent a request. "}
+            These Google tools may collect pages visited, time on site, and general location. You can control cookies
+            through your browser settings.
           </p>
         ) : (
           <p>

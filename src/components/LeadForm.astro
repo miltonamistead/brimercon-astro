@@ -88,6 +88,12 @@ const path = Astro.url.pathname;
 </div>
 
 <script>
+  import { site } from "@/data/site";
+  const adsLeadSendTo =
+    site.googleAds.id && site.googleAds.leadConversionLabel
+      ? `${site.googleAds.id}/${site.googleAds.leadConversionLabel}`
+      : "";
+
   // Progressive enhancement only. Without this the form posts normally and the server
   // redirects to /thank-you/, so the lead path never depends on JavaScript.
   for (const root of document.querySelectorAll("[data-lead-form]")) {
@@ -117,10 +123,11 @@ const path = Astro.url.pathname;
         const data = await res.json().catch(() => ({ ok: false }));
         if (res.ok && data.ok) {
           // A lead id means the server delivered it. Silent drops return id null and
-          // are not counted. gtag only exists when PUBLIC_GA4_ID is set (Base.astro).
+          // are not counted. gtag only exists when GA4 or the Ads tag is set (Base.astro).
           const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
           if (data.id && typeof gtag === "function") {
             gtag("event", "generate_lead", { page_path: window.location.pathname });
+            if (adsLeadSendTo) gtag("event", "conversion", { send_to: adsLeadSendTo });
           }
           form.hidden = true;
           done.hidden = false;
