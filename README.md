@@ -12,7 +12,7 @@ The Astro build of [brimercon.com](https://www.brimercon.com) for Clearline Serv
 - California towns only, named rather than excluding a state. No out-of-area place names.
 - No public prices. No em or en dashes. No unapproved speed claims. No OTTO deploys, no GBP writes, no new GoHighLevel webhook.
 - NAP: 10647 Manchester Dr, Truckee, CA 96161 · CA CSLB #1149344 · service@brimerplumbing.com.
-- Hours: 7:00 AM to 8:00 PM daily. After hours: *Call 530-587-0733 any time. If we miss you, leave a message.*
+- Hours: open 24 hours, every day (Milton, 2026-12-14). Call line: *Call 530-587-0733 any time, day or night. If we miss you, leave a message.*
 
 `npm run build` runs `scripts/qa-content.mjs` and fails the build on a wrong phone number, an out-of-area place name, a dollar figure, an em/en dash, or a page missing the street address or CSLB number.
 
