@@ -1,0 +1,172 @@
+---
+/**
+ * Property managers page (drafted 2026-12-15 for Milton's winter outreach to
+ * vacation rental managers, caretakers and home watch firms). Linked from the
+ * intro emails he sends himself. Copy rules: Brimer voice (calm, plain, no
+ * superlatives, no urgency), no prices, no "same day" or "guarantee", no heat
+ * tape offer (hard no), California towns named only.
+ */
+import Base from "@/layouts/Base.astro";
+import FirstScreen from "@/components/FirstScreen.astro";
+import ReviewsStrip from "@/components/ReviewsStrip.astro";
+import EmergencyBand from "@/components/EmergencyBand.astro";
+import Schema from "@/components/Schema.astro";
+import { site, napOneLine } from "@/data/site";
+import { aboutGoogleReviews } from "@/data/platform-reviews";
+import { breadcrumbSchema } from "@/lib/schema";
+
+const title = "Plumbing for Property Managers | Truckee & North Lake Tahoe";
+const description =
+  "Plumbing for vacation rental managers, caretakers and second homes in Truckee and North Lake Tahoe. Answered 24 hours, every day. Call 530-587-0733.";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Property Managers", path: "/property-managers/" },
+];
+
+const offers = [
+  {
+    title: "One number, answered 24 hours",
+    copy: "Call any time, day or night. A frozen pipe at midnight or a guest with no hot water on a Saturday reaches a local plumber, not a call center.",
+  },
+  {
+    title: "Freeze, leak and no hot water calls",
+    copy: "We find the cause first and give you the price before work starts, so you can reach the owner with a clear answer.",
+  },
+  {
+    title: "Water heaters planned around bookings",
+    copy: "When a water heater is near the end of its life, we tell you early and schedule the replacement between stays.",
+  },
+  {
+    title: "Smart leak shutoff across your homes",
+    copy: "We install smart shutoff valves such as Moen Flo, so a leak in an empty house closes the main and sends an alert.",
+  },
+  {
+    title: "A walk through of each home",
+    copy: "We find and test the shutoffs, note the water heater type and age, look at exposed pipes and crawl spaces, and write it down for your files.",
+  },
+  {
+    title: "Notes you can pass to owners",
+    copy: "Each visit ends with plain notes on what we found, what we did and what we recommend, written so an owner can read them.",
+  },
+];
+
+const steps = [
+  {
+    title: "A short call",
+    copy: "Fifteen minutes on how you handle plumbing calls now, how many homes you look after and where they are.",
+  },
+  {
+    title: "Your property list",
+    copy: "Addresses, access notes and anything you already know about each home. We keep it on file for every visit.",
+  },
+  {
+    title: "Walk throughs and winterization",
+    copy: "We visit the homes that matter most first, mark the shutoffs and winterize the ones that will sit empty.",
+  },
+  {
+    title: "On call through the season",
+    copy: "From then on, one call to us covers the plumbing side, from a dripping valve to a burst pipe.",
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <Schema slot="head" nodes={[breadcrumbSchema(crumbs)]} />
+
+  <FirstScreen
+    h1="Plumbing for property managers in Truckee and North Lake Tahoe"
+    intro="For vacation rental managers, caretakers and home watch companies who need a local plumber that answers, knows the homes, and keeps owners informed."
+    formLabel="Or send us a note about your homes"
+  />
+
+  <section class="section section--tight-after-hero">
+    <div class="wrap">
+      <h2>What property managers in Tahoe get from Brimer</h2>
+      <ol class="steps steps--wide">
+        {
+          offers.map((offer) => (
+            <li>
+              <h3 class="points__title">{offer.title}</h3>
+              <p>{offer.copy}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2>Why empty homes need a plan for winter</h2>
+      <p>
+        Most burst pipes we see happen in houses nobody was in. A home that sits between stays, or between owner visits,
+        gives a small freeze days to become a flooded floor. The homes that come through winter cleanly have three things
+        in common: someone knows where the shutoffs are, the water heater is in good shape, and a leak gets noticed
+        quickly.
+      </p>
+      <p>
+        That is the work we do for managers: <a href="/services/winterization/">winterization</a> for homes that will sit
+        empty, <a href="/services/smart-leak-shutoff/">smart leak shutoff</a> for homes that stay live, and a plumber who
+        picks up when a <a href="/services/frozen-burst-pipes/">pipe freezes or bursts</a> anyway. For more on seasonal
+        routines, read
+        <a href="/blog/how-property-managers-prevent-plumbing-emergencies/">how property managers can prevent plumbing emergencies</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How we start working with your company</h2>
+      <ol class="steps steps--wide">
+        {
+          steps.map((step) => (
+            <li>
+              <h3 class="points__title">{step.title}</h3>
+              <p>{step.copy}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2>Where we look after homes around Truckee</h2>
+      <p>
+        We work in <a href="/service-areas/truckee/">Truckee</a>, <a href="/service-areas/tahoe-donner/">Tahoe Donner</a>,
+        <a href="/service-areas/northstar/">Northstar</a>, <a href="/service-areas/martis-valley/">Martis Valley</a>,
+        <a href="/service-areas/olympic-valley/">Olympic Valley</a>, <a href="/service-areas/tahoe-city/">Tahoe City</a>,
+        <a href="/service-areas/kings-beach/">Kings Beach</a>, <a href="/service-areas/tahoe-vista/">Tahoe Vista</a>,
+        <a href="/service-areas/carnelian-bay/">Carnelian Bay</a>, <a href="/service-areas/homewood/">Homewood</a> and
+        <a href="/service-areas/tahoma/">Tahoma</a>, along with the other <a href="/service-areas/">communities we serve</a>.
+        HOAs and condo associations can also look at our <a href="/membership/">membership for HOA properties</a>.
+      </p>
+    </div>
+  </section>
+
+  <EmergencyBand heading="Emergency plumber for rental homes in Tahoe" />
+
+  <ReviewsStrip
+    count={3}
+    heading="What homeowners say about our work"
+    platformCards
+    platformSource="google"
+    platformReviews={aboutGoogleReviews}
+  />
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2>Talk with us about the homes you manage</h2>
+      <p>
+        <a class="btn-call" href={site.phoneHref}>
+          <span aria-hidden="true">&#9742;</span>
+          <span>Call {site.phoneDisplay}</span>
+        </a>
+      </p>
+      <p class="first-screen__form-link"><a href="/request-service/">Or send us a note about your homes</a></p>
+      <p class="nap-line"><strong>{site.name}</strong>, {napOneLine()}. {site.hoursLabel}.</p>
+    </div>
+  </section>
+</Base>
