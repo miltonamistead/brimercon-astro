@@ -28,8 +28,9 @@ export const site = {
   placeId: "ChIJw3M9Pdp6SIERbHPE39fkPN8",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Brimer+Plumbing&query_place_id=ChIJw3M9Pdp6SIERbHPE39fkPN8",
+  // Opens the live Google Maps profile (rating, count and reviews) on desktop and phone.
   googleReviewsUrl:
-    "https://search.google.com/local/reviews?placeid=ChIJw3M9Pdp6SIERbHPE39fkPN8",
+    "https://www.google.com/maps/search/?api=1&query=Brimer+Plumbing&query_place_id=ChIJw3M9Pdp6SIERbHPE39fkPN8",
   yelpUrl: "https://www.yelp.com/biz/brimer-plumbing-truckee",
 
   // Ruled by Milton 2026-12-14: open 24 hours, every day, to match the Google Business
