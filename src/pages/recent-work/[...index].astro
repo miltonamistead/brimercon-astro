@@ -1,0 +1,52 @@
+---
+/**
+ * Recent work hub. Builds only once at least one approved job story exists, so the site
+ * never ships an empty, thin index page.
+ */
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Schema from "@/components/Schema.astro";
+import { breadcrumbSchema } from "@/lib/schema";
+import { getService } from "@/data/services";
+import { getTown } from "@/data/towns";
+import { publishedJobs, jobPath, jobMonth, JOBS_BASE } from "@/lib/jobs";
+
+export async function getStaticPaths() {
+  const jobs = await publishedJobs();
+  return jobs.length > 0 ? [{ params: { index: undefined }, props: { jobs } }] : [];
+}
+
+const { jobs } = Astro.props;
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Recent work", path: JOBS_BASE },
+];
+---
+
+<Base
+  title="Recent Plumbing Jobs in Truckee & North Lake Tahoe"
+  description="Real plumbing jobs from Brimer Plumbing crews in Truckee, Tahoe City, Kings Beach and nearby towns: what we found, what we fixed, and photos from the work."
+>
+  <Schema slot="head" nodes={[breadcrumbSchema(crumbs)]} />
+  <Breadcrumbs crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap">
+      <h1>Recent plumbing jobs in Truckee and North Lake Tahoe</h1>
+      <ul class="cards">
+        {
+          jobs.map((job) => (
+            <li>
+              <a class="card" href={jobPath(job)}>
+                <h2 class="card__title">{job.data.title}</h2>
+                <p class="card__meta">
+                  {getService(job.data.service)?.name} · {getTown(job.data.town)?.name} · {jobMonth(job)}
+                </p>
+                <p class="card__summary">{job.data.description}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

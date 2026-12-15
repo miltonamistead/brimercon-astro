@@ -1,0 +1,43 @@
+---
+/**
+ * Links from a service page or town page down to approved job stories that match it.
+ * Renders nothing until a matching story is published, so it is safe on every page.
+ */
+import { publishedJobs, jobPath, jobMonth } from "@/lib/jobs";
+import { getService } from "@/data/services";
+import { getTown } from "@/data/towns";
+
+interface Props {
+  service?: string;
+  town?: string;
+  heading: string;
+  limit?: number;
+}
+const { service, town, heading, limit = 3 } = Astro.props;
+const matches = (await publishedJobs())
+  .filter((job) => (!service || job.data.service === service) && (!town || job.data.town === town))
+  .slice(0, limit);
+---
+
+{
+  matches.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>{heading}</h2>
+        <ul class="cards">
+          {matches.map((job) => (
+            <li>
+              <a class="card" href={jobPath(job)}>
+                <h3 class="card__title">{job.data.title}</h3>
+                <p class="card__meta">
+                  {getService(job.data.service)?.name} · {getTown(job.data.town)?.name} · {jobMonth(job)}
+                </p>
+                <p class="card__summary">{job.data.problem}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

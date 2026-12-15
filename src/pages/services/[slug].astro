@@ -14,6 +14,7 @@ import RequestFormSection from "@/components/RequestFormSection.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ReviewsStrip from "@/components/ReviewsStrip.astro";
 import EmergencyBand from "@/components/EmergencyBand.astro";
+import RecentJobs from "@/components/RecentJobs.astro";
 import Faq from "@/components/Faq.astro";
 import Schema from "@/components/Schema.astro";
 import ServiceAreaMap from "@/components/ServiceAreaMap.astro";
@@ -236,6 +237,8 @@ const articles = (serviceArticles[service.slug] ?? [])
       </div>
     </section>
   )}
+
+  <RecentJobs service={service.slug} heading={`Recent jobs: ${service.name.toLowerCase()} in Truckee and Tahoe`} />
 
   <RequestFormSection serviceContext={service.slug} />
 

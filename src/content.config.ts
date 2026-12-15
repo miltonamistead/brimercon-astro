@@ -17,4 +17,37 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// Job stories: one Markdown file per real Brimer job in ./src/content/jobs/<slug>.md.
+// The pipeline is in docs/seo/job-story-pipeline.md. Every story starts as a draft and
+// builds only once Milton has approved it (draft: false). Samples (sample: true) never
+// build, whatever draft says. No customer names, street addresses or prices, ever.
+const jobs = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/jobs" }),
+  schema: z.object({
+    title: z.string().max(70),
+    description: z.string().max(160),
+    /** Month the work was done. Shown as month and year only. */
+    jobDate: z.coerce.date(),
+    /** Slug from src/data/services.ts. Checked at build. */
+    service: z.string(),
+    /** Slug from src/data/towns.ts. Checked at build. */
+    town: z.string(),
+    /** Optional neighborhood or area inside the town, never a street. */
+    neighborhood: z.string().optional(),
+    /** The search phrases this story is meant to support. Not rendered. */
+    keywords: z.string().array().default([]),
+    /** One sentence each, plain words, shown in the summary box. */
+    problem: z.string(),
+    fix: z.string(),
+    /** Photos in public/images/jobs/<slug>/. Alt text describes the frame. */
+    photos: z
+      .array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }))
+      .default([]),
+    /** Housecall Pro job number for our own records. Never rendered. */
+    hcpJob: z.string().optional(),
+    draft: z.boolean().default(true),
+    sample: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, jobs };

@@ -1,0 +1,105 @@
+---
+/**
+ * Job story template. One page per real, approved Brimer job (src/content/jobs).
+ * Pipeline and rules: docs/seo/job-story-pipeline.md. Each story links up to its
+ * service page and town page, and those pages link back through RecentJobs, so every
+ * new story adds weight to the money pages it supports.
+ */
+import { render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Schema from "@/components/Schema.astro";
+import ServiceCard from "@/components/ServiceCard.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
+import { breadcrumbSchema } from "@/lib/schema";
+import { site, canonicalUrl } from "@/data/site";
+import { getService } from "@/data/services";
+import { getTown } from "@/data/towns";
+import { publishedJobs, jobPath, jobMonth, JOBS_BASE } from "@/lib/jobs";
+
+export async function getStaticPaths() {
+  const jobs = await publishedJobs();
+  return jobs.map((job) => ({ params: { slug: job.id }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const { Content } = await render(job);
+const { title, description, problem, fix, photos, neighborhood } = job.data;
+const service = getService(job.data.service)!;
+const town = getTown(job.data.town)!;
+const path = jobPath(job);
+const month = jobMonth(job);
+const place = neighborhood ? `${neighborhood}, ${town.name}` : town.name;
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Recent work", path: JOBS_BASE },
+  { name: title, path },
+];
+
+const article = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: job.data.jobDate.toISOString().slice(0, 10),
+  author: { "@type": "Organization", name: site.name, url: canonicalUrl("/") },
+  publisher: { "@id": `${site.canonicalOrigin}/#business` },
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl(path) },
+  about: { "@type": "Service", name: service.name, url: canonicalUrl(`/services/${service.slug}/`) },
+  contentLocation: {
+    "@type": "City",
+    name: town.name,
+    containedInPlace: { "@type": "State", name: "California" },
+  },
+  ...(photos.length > 0 ? { image: photos.map((p) => canonicalUrl(p.src)) } : {}),
+};
+---
+
+<Base title={title} description={description} ogType="article">
+  <Schema slot="head" nodes={[article, breadcrumbSchema(crumbs)]} />
+  <Breadcrumbs crumbs={crumbs} />
+
+  <article class="section">
+    <div class="wrap">
+      <h1>{title}</h1>
+      <p class="card__meta">{service.name} in {place}, CA · {month}</p>
+      <dl class="job-summary">
+        <dt>The problem</dt>
+        <dd>{problem}</dd>
+        <dt>What we did</dt>
+        <dd>{fix}</dd>
+      </dl>
+      {
+        photos.map((photo) => (
+          <figure>
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+            {photo.caption && <figcaption>{photo.caption}</figcaption>}
+          </figure>
+        ))
+      }
+      <Content />
+      <p>
+        <a href={`/services/${service.slug}/`}>{service.name} from Brimer Plumbing</a> ·
+        <a href={`/service-areas/${town.slug}/`}>Plumber in {town.name}, CA</a>
+      </p>
+    </div>
+  </article>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2>{service.name} in {town.name} and nearby</h2>
+      <ul class="cards">
+        <ServiceCard service={service} bullets={0} />
+      </ul>
+      <p>
+        <a class="btn-call" href={site.phoneHref}>
+          <span aria-hidden="true">&#9742;</span>
+          <span>Call {site.phoneDisplay}</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <RequestFormSection serviceContext={service.slug} townContext={town.slug} townValue={town.name} />
+</Base>
