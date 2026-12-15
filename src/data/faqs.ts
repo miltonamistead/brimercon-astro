@@ -102,7 +102,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "What are your hours?",
-    answer: `We are open 7 AM to 8 PM every day. When you call during those hours you reach a real person and get a two-hour arrival window. Emergency calls jump the schedule. ${site.afterHoursLine}`,
+    answer: `We are open 24 hours, every day, weekends included. Emergency calls jump the schedule and you get a two-hour arrival window. ${site.afterHoursLine}`,
   },
   {
     question: "How long has Brimer Plumbing been around?",

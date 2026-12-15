@@ -32,17 +32,17 @@ export const site = {
     "https://search.google.com/local/reviews?placeid=ChIJw3M9Pdp6SIERbHPE39fkPN8",
   yelpUrl: "https://www.yelp.com/biz/brimer-plumbing-truckee",
 
-  // Ruled by Milton in the accepted audit: 7am to 8pm daily, he answers evenings and
-  // weekends, and a missed call goes to voicemail. Live /contact/, live JSON-LD and the
-  // Truckee Google Business Profile all already say 7:00 to 20:00 every day.
-  hoursLabel: "Open 7:00 AM to 8:00 PM, every day",
-  hoursShort: "7 AM to 8 PM daily",
-  afterHoursLine: `Call ${PHONE_DISPLAY} any time. If we miss you, leave a message.`,
+  // Ruled by Milton 2026-12-14: open 24 hours, every day, to match the Google Business
+  // Profile switch. A missed call still goes to voicemail, so the line keeps the message
+  // fallback. (Was 7:00 to 20:00 every day.)
+  hoursLabel: "Open 24 hours, every day",
+  hoursShort: "24 hours, every day",
+  afterHoursLine: `Call ${PHONE_DISPLAY} any time, day or night. If we miss you, leave a message.`,
 
   openingHours: {
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const,
-    opens: "07:00",
-    closes: "20:00",
+    opens: "00:00",
+    closes: "23:59",
   },
 
   // Schema token copied from live JSON-LD. Not a dollar price; never followed by a digit.

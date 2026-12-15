@@ -811,7 +811,7 @@ export const services: Service[] = [
     shortName: "Emergency plumber",
     title: "Emergency Plumber in Truckee & North Lake Tahoe",
     description:
-      "Emergency plumber in Truckee and North Lake Tahoe. Burst pipes, major leaks, gas smells, no water. Open 7 AM to 8 PM daily. Call 530-587-0733.",
+      "Emergency plumber in Truckee and North Lake Tahoe, open 24 hours. Burst pipes, major leaks, gas smells, no water. Call 530-587-0733.",
     h1: "Emergency plumber in Truckee and North Lake Tahoe",
     summary:
       "Burst pipes, major leaks, gas odors, and no-water calls get priority. Two-hour arrival windows, and a clear plan before work starts.",
@@ -819,12 +819,12 @@ export const services: Service[] = [
       "Burst pipes and major leaks prioritized",
       "Gas odor response and line shutdowns",
       "Two-hour arrival windows, never vague",
-      "Open 7:00 AM to 8:00 PM, every day",
+      "Open 24 hours, every day",
     ],
     body: [
-      "Plumbing emergencies do not wait for business hours, and neither do we within ours. We are open 7:00 AM to 8:00 PM every day, and emergency calls jump the schedule. When you call, you get a two-hour arrival window, not a vague promise.",
+      "Plumbing emergencies do not wait for business hours, and neither do we. We are open 24 hours, every day, and emergency calls jump the schedule. When you call, you get a two-hour arrival window, not a vague promise.",
       "While you wait: know where your main water shutoff is, and turn it off if water is running where it should not be. If you smell gas, leave the house and call from outside. We will talk you through the immediate steps on the phone.",
-      "After hours, call any time and leave a message. We return emergency messages first. What counts as an emergency is simple: water going where it should not, gas you can smell, or no water at all.",
+      "Day or night, call 530-587-0733. If we miss you, leave a message, and emergency messages are returned first. What counts as an emergency is simple: water going where it should not, gas you can smell, or no water at all.",
     ],
     sections: [
       {
@@ -837,7 +837,7 @@ export const services: Service[] = [
       },
       {
         heading: "Gas odor calls in North Lake Tahoe",
-        copy: "If you smell gas, get out and call from outside. We respond to gas odors as emergencies during open hours: the line gets shut down, the source gets found, and nothing is turned back on until it is safe. Do not try to locate a gas leak yourself.",
+        copy: "If you smell gas, get out and call from outside. We respond to gas odors as emergencies, day or night: the line gets shut down, the source gets found, and nothing is turned back on until it is safe. Do not try to locate a gas leak yourself.",
       },
       {
         heading: "What to do while you wait for us",
@@ -848,8 +848,8 @@ export const services: Service[] = [
         copy: "Most of our emergency calls come from houses nobody is living in. A pipe lets go in an empty house in January and runs until a neighbor notices or the owner arrives for a ski weekend. If you own a second home here, know where the main shutoff is before you need it, keep our number with the house information, and consider a monitored shutoff that closes the main on its own. When the call comes, we coordinate with caretakers and property managers for access and keep the owner updated by phone.",
       },
       {
-        heading: "What to do after our open hours",
-        copy: "We are open 7 AM to 8 PM every day. Outside those hours, shut the main water off if water is escaping, leave the house if you smell gas and call 911, and leave us a message at 530-587-0733. Emergency messages are returned first when we open. The steps above stop most damage before morning.",
+        heading: "Night and weekend plumbing emergencies in Truckee",
+        copy: "We are open 24 hours, every day. If something goes wrong at night, shut the main water off if water is escaping, leave the house and call 911 if you smell gas, then call us at 530-587-0733. If we miss you, leave a message with the address and what is happening, and emergency messages are returned first. The steps above stop most damage while help is on the way.",
       },
       {
         heading: "What emergency plumbing costs in Truckee",
@@ -875,7 +875,7 @@ export const services: Service[] = [
       },
       {
         heading: "Smell of gas",
-        copy: "Leave the house and call from outside. We treat every gas odor as urgent during open hours.",
+        copy: "Leave the house and call from outside. We treat every gas odor as urgent, day or night.",
       },
       {
         heading: "No water at all",
@@ -883,7 +883,7 @@ export const services: Service[] = [
       },
     ],
     process: [
-      { step: "You call", copy: "You reach us at 530-587-0733, 7 AM to 8 PM daily. Emergency calls jump the schedule." },
+      { step: "You call", copy: "You reach us at 530-587-0733, 24 hours a day, every day. Emergency calls jump the schedule." },
       { step: "We give a window", copy: "A two-hour arrival window, and phone guidance for what to do right now." },
       { step: "We stop the damage", copy: "First priority is always stopping water, gas, or sewage from doing more harm." },
       { step: "We repair", copy: "Then the actual fix, with a clear price before work starts." },
@@ -909,7 +909,7 @@ export const services: Service[] = [
       {
         question: "How fast can you get to me?",
         answer:
-          "Emergency calls jump the schedule and you get a two-hour arrival window, not a vague promise. We are open 7:00 AM to 8:00 PM every day. After hours, leave a message and emergency calls are returned first.",
+          "Emergency calls jump the schedule and you get a two-hour arrival window, not a vague promise. We are open 24 hours, every day. If we miss your call, leave a message and emergency calls are returned first.",
       },
       {
         question: "Do emergency calls cost more?",
@@ -924,12 +924,12 @@ export const services: Service[] = [
       {
         question: "What do I do if a pipe bursts in the middle of the night?",
         answer:
-          "Shut the main water off first if you can do it safely. Move valuables away from the water and do not touch anything electrical that is wet. Then call us at 530-587-0733 and leave a message. We are open 7 AM to 8 PM daily, and emergency messages are the first ones we return each morning. If water is actively damaging the house and you cannot stop it, call a restoration company as well so drying starts before we arrive.",
+          "Shut the main water off first if you can do it safely. Move valuables away from the water and do not touch anything electrical that is wet. Then call us at 530-587-0733. We are open 24 hours, every day. If we miss you, leave a message with the address and what is happening, and emergency messages are returned first. If water is actively damaging the house and you cannot stop it, call a restoration company as well so drying starts before we arrive.",
       },
       {
         question: "I smell gas. What should I do?",
         answer:
-          "Leave the house right away and call from outside. Call 911 or Southwest Gas first, then call us at 530-587-0733 during open hours. Do not turn lights on or off, do not light anything, and do not try to find the leak yourself. We treat every gas odor as urgent: the line gets shut down, the source gets found, and nothing is turned back on until it is safe.",
+          "Leave the house right away and call from outside. Call 911 or Southwest Gas first, then call us at 530-587-0733, day or night. Do not turn lights on or off, do not light anything, and do not try to find the leak yourself. We treat every gas odor as urgent: the line gets shut down, the source gets found, and nothing is turned back on until it is safe.",
       },
       {
         question: "My vacation home has a leak and I am hours away. Can you help?",
@@ -1300,7 +1300,7 @@ export const services: Service[] = [
       {
         question: "What should I do if I smell gas in my home?",
         answer:
-          "Leave the house immediately and call from outside. Do not flip switches, light anything, or try to find the leak yourself. Call us at 530-587-0733 during open hours, or 911 if the smell is strong.",
+          "Leave the house immediately and call from outside. Do not flip switches, light anything, or try to find the leak yourself. Call us at 530-587-0733 any time, day or night, or 911 if the smell is strong.",
       },
       {
         question: "How much does gas line installation cost in Truckee?",
