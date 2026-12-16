@@ -8,6 +8,7 @@
 // so this form never appears above the fold.
 import { site } from "@/data/site";
 import { townNames } from "@/data/towns";
+import { ADS_CONVERSION_SERVICE_REQUEST } from "@/data/analytics";
 
 interface Props {
   serviceContext?: string;
@@ -20,7 +21,7 @@ const { serviceContext, townContext, townValue, heading } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
-<div class="lead-form" id="lead-form" data-lead-form>
+<div class="lead-form" id="lead-form" data-lead-form data-ads-send-to={ADS_CONVERSION_SERVICE_REQUEST}>
   {heading && <h3 class="lead-form__heading">{heading}</h3>}
 
   <p class="lead-form__error" data-lead-error hidden>
@@ -116,11 +117,12 @@ const path = Astro.url.pathname;
         });
         const data = await res.json().catch(() => ({ ok: false }));
         if (res.ok && data.ok) {
-          // A lead id means the server delivered it. Silent drops return id null and
-          // are not counted. gtag only exists when PUBLIC_GA4_ID is set (Base.astro).
+          // A lead id means the server delivered it. Silent drops (spam traps) return id
+          // null and are not counted. gtag only exists on the Production build (Base.astro).
           const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
           if (data.id && typeof gtag === "function") {
-            gtag("event", "generate_lead", { page_path: window.location.pathname });
+            gtag("event", "conversion", { send_to: root.getAttribute("data-ads-send-to") });
+            gtag("event", "generate_lead", { form: "service_request", page_path: location.pathname });
           }
           form.hidden = true;
           done.hidden = false;

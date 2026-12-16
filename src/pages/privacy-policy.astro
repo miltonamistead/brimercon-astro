@@ -1,15 +1,16 @@
 ---
 // Ported from the live Privacy Notice (docs/crawl/pages/privacy-policy.txt), with the
 // substance unchanged. Two factual corrections for what this build actually does: the
-// twin loads no Google Analytics or Tag Manager unless PUBLIC_GA4_ID is set, and lead
+// twin loads no Google Analytics or Tag Manager outside the Production build, and lead
 // submissions go to Brimer's own email and record store rather than GoHighLevel.
 import Base from "@/layouts/Base.astro";
 import { site, napOneLine } from "@/data/site";
+import { trackingEnabled } from "@/data/analytics";
 
 const title = "Privacy Notice | Brimer Plumbing";
 const description =
   "How Brimer Plumbing collects, uses, and shares information when you visit the site, contact us, or request plumbing service.";
-const analyticsEnabled = Boolean(import.meta.env.PUBLIC_GA4_ID);
+const analyticsEnabled = trackingEnabled();
 ---
 
 <Base title={title} description={description}>
