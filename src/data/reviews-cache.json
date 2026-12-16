@@ -1,10 +1,10 @@
 {
   "source": "google-places-api-v1",
-  "fetchedAt": "2026-12-15T14:46:45.314Z",
+  "fetchedAt": "2026-12-16T22:10:34.787Z",
   "placeId": "ChIJw3M9Pdp6SIERbHPE39fkPN8",
   "displayName": "Brimer Plumbing",
   "rating": 5,
-  "userRatingCount": 41,
+  "userRatingCount": 43,
   "note": "Rating and review count come from the Google Places API, refreshed once a day by .github/workflows/refresh-reviews.yml. The review quotes are hand-picked and kept as they are. If a refresh fails, the last good numbers stay.",
   "reviews": [
     {
