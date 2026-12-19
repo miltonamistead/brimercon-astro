@@ -125,6 +125,13 @@ body.granite {
   transform: none;
 }
 
+.granite a.btn-call,
+.granite a.site-header__request,
+.granite a.call-bar,
+.granite a.site-footer__request {
+  color: #fff;
+}
+
 .granite .btn-call {
   background: var(--accent-deep);
   font-weight: 700;
@@ -202,7 +209,6 @@ body.granite {
 .granite .g-hero__grid {
   display: grid;
   gap: 2rem;
-  max-width: 75rem;
 }
 
 .granite .g-hero__h1 {
@@ -210,7 +216,7 @@ body.granite {
   font-size: clamp(2.6rem, 9vw, 5.25rem);
   line-height: 0.98;
   color: var(--g-paper);
-  max-width: 12ch;
+  max-width: 15ch;
 }
 
 .granite .g-hero__sub {
@@ -554,6 +560,10 @@ body.granite {
   padding: 0.85rem 1rem 0.85rem 0;
   border-bottom: 1px solid var(--line);
   vertical-align: baseline;
+}
+
+.granite .g-towns th.g-label {
+  display: table-cell;
 }
 
 .granite .g-towns thead th {
