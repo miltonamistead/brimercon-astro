@@ -10,7 +10,9 @@
  * What carries over unchanged from the live home page: the H1, the phone number and its
  * tel: link, the 24-hour hours line, every service link with its live summary, all 24
  * town links, the FAQ answers (shared data), the review text, and the lead form.
- * Photos: only real Brimer job photos (Truckee, 2026-07-22). No generated images.
+ * Photos (revised 2026-12-19 after Milton's review): the July phone photos were not
+ * strong enough, so the sample uses the site's existing hero still and work images,
+ * full width, plus one marked slot for photos from the winter shoot.
  */
 import Base from "@/layouts/Base.astro";
 import RequestFormSection from "@/components/RequestFormSection.astro";
@@ -29,34 +31,28 @@ const description = "Design sample for review. Not a public page.";
 const rating = ratingSummary();
 const reviews = topReviews(3);
 
-const work = [
+const steps = [
+  { step: "We find the cause first", copy: "Pressure tests and a look at the whole system before we recommend anything." },
+  { step: "Options before work starts", copy: "You see the choices and the price first, then we do the work you picked." },
+  { step: "Your home stays protected", copy: "Floors, hearths and finishes get covered before the tools come in." },
+  { step: "Tested before we leave", copy: "We test the work, walk you through it and clean up." },
+];
+
+// Work and outcome pairs (Milton, 2026-12-19): show the work, then what it means for
+// the owner, a finished house that is ready for the weekend. Existing site images
+// until the winter shoot replaces them slot for slot.
+const pairs = [
   {
-    src: "/images/granite/gas-pressure-gauge.webp",
-    alt: "Pressure gauge on a gas line test at a Truckee home, pines behind.",
-    label: "Gas pressure test, Truckee",
-    step: "We find the cause first",
-    copy: "Pressure tests and a look at the whole system before we recommend anything.",
+    work: { src: "/images/work/tankless-install.webp", w: 1600, h: 1067, alt: "Tankless water heater installed on a garage wall with copper connections.", line: "Tankless heater sized for altitude and cold water" },
+    outcome: { src: "/images/work/bathroom-outcome.webp", w: 1024, h: 683, alt: "Finished mountain cabin bathroom with a glass-door tile shower.", line: "Hot showers for everyone, all weekend" },
   },
   {
-    src: "/images/granite/floors-covered.webp",
-    alt: "Drop cloths covering the floor and stone hearth before work in a Truckee living room.",
-    label: "Floors covered, Truckee",
-    step: "Your home stays protected",
-    copy: "Floors, hearths and finishes get covered before the tools come in.",
+    work: { src: "/images/work/gas-line-pressure-test.webp", w: 1600, h: 900, alt: "Plumber pressure testing a new gas line in a Truckee home.", line: "Gas line run and pressure tested" },
+    outcome: { src: "/images/work/gas-fireplace-outcome.webp", w: 1600, h: 1067, alt: "Gas fireplace burning in a mountain living room with a snowy view.", line: "The fire is on when you walk in" },
   },
   {
-    src: "/images/granite/pipe-through-soffit.webp",
-    alt: "New pipe run dropping through a wood soffit on the outside of a Truckee home.",
-    label: "New pipe run, Truckee",
-    step: "Options before work starts",
-    copy: "You see the choices and the price first, then we do the work you picked.",
-  },
-  {
-    src: "/images/granite/fireplace-insert.webp",
-    alt: "Gas fireplace insert being set into a framed wall, black iron gas supply in front.",
-    label: "Gas fireplace insert, Truckee",
-    step: "Tested before we leave",
-    copy: "We test the work, walk you through it and clean up.",
+    work: { src: "/images/work/water-heater-install.webp", w: 1600, h: 1067, alt: "New tank water heater installed in a Truckee garage with copper piping and seismic straps.", line: "Water heater replaced before the season" },
+    outcome: { src: "/images/work/kitchen-faucet-outcome.webp", w: 1024, h: 683, alt: "New brushed nickel kitchen faucet running over a stainless sink.", line: "Everything works when you arrive" },
   },
 ];
 
@@ -94,28 +90,26 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
 
 <Base title={title} description={description} noindex bodyClass="granite">
   <section class="g-hero" aria-label="Brimer Plumbing introduction">
-    <div class="wrap g-hero__grid">
-      <div class="g-hero__text">
-        <p class="g-label g-label--on-dark">Licensed plumber · CSLB {site.cslb} · Since {site.founded}</p>
-        <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe.</h1>
-        <p class="g-hero__sub">Gas, service and repair for mountain homes. {site.hoursLabel}.</p>
-        <a class="btn-call g-hero__call" href={site.phoneHref}>
-          <span aria-hidden="true">&#9742;</span>
-          <span>Call {site.phoneDisplay}</span>
-        </a>
-        <p class="g-hero__form-link"><a href="#lead-form">Or send a service request</a></p>
-        <p class="g-hero__hours">{site.afterHoursLine}</p>
-      </div>
-      <figure class="g-hero__photo">
-        <img
-          src="/images/granite/gas-pressure-gauge.webp"
-          alt="Pressure gauge on a gas line test at a Truckee home, pines behind."
-          width="768"
-          height="1024"
-          fetchpriority="high"
-        />
-        <figcaption class="g-label g-label--on-dark">Gas pressure test, Truckee</figcaption>
-      </figure>
+    <picture class="g-hero__media">
+      <source media="(max-width: 47.99em)" srcset="/video/hero-poster-mobile.jpg" />
+      <img
+        src="/video/hero-poster.jpg"
+        alt="Brimer Plumbing technicians installing a gas line at a snowy Truckee cabin, branded service van parked nearby."
+        width="2352"
+        height="1008"
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="g-hero__shade" aria-hidden="true"></div>
+    <div class="wrap g-hero__text">
+      <p class="g-label g-label--on-dark">Licensed plumber · CSLB {site.cslb} · Since {site.founded}</p>
+      <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe.</h1>
+      <p class="g-hero__sub">Gas, service and repair for mountain homes. {site.hoursLabel}.</p>
+      <a class="btn-call g-hero__call" href={site.phoneHref}>
+        <span aria-hidden="true">&#9742;</span>
+        <span>Call {site.phoneDisplay}</span>
+      </a>
+      <p class="g-hero__form-link"><a href="#lead-form">Or send a service request</a></p>
     </div>
   </section>
 
@@ -146,7 +140,36 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
     </ul>
   </section>
 
-  <section class="g-section" id="services">
+  <section class="g-section g-section--pairs">
+    <div class="wrap">
+      <h2>The work, and a home ready for the weekend</h2>
+      <p class="g-intro">You arrive with friends and family, and the house just works.</p>
+    </div>
+    <ul class="g-pairs">
+      {
+        pairs.map((pair) => (
+          <li>
+            <figure>
+              <img src={pair.work.src} alt={pair.work.alt} width={pair.work.w} height={pair.work.h} loading="lazy" decoding="async" />
+              <figcaption>
+                <span class="g-label">The work</span>
+                <span class="g-pairs__line">{pair.work.line}</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src={pair.outcome.src} alt={pair.outcome.alt} width={pair.outcome.w} height={pair.outcome.h} loading="lazy" decoding="async" />
+              <figcaption>
+                <span class="g-label">The outcome</span>
+                <span class="g-pairs__line">{pair.outcome.line}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="g-section g-section--rule" id="services">
     <div class="wrap">
       <h2>Plumbing services for Truckee mountain homes</h2>
       <ul class="g-services">
@@ -165,17 +188,26 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
     </div>
   </section>
 
+  <figure class="g-band">
+    <img
+      src="/images/work/van-snowy-driveway.webp"
+      alt="Brimer Plumbing van parked in snow outside a Truckee log and stone cabin, plumber walking to the door."
+      width="1600"
+      height="1067"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="g-band__line wrap">{site.afterHoursLine}</figcaption>
+  </figure>
+
   <section class="g-section g-section--dark">
     <div class="wrap">
       <h2>How we work in your home</h2>
-      <ol class="g-work">
+      <ol class="g-steps">
         {
-          work.map((item) => (
+          steps.map((item, index) => (
             <li>
-              <figure>
-                <img src={item.src} alt={item.alt} width="768" height="1024" loading="lazy" decoding="async" />
-                <figcaption class="g-label g-label--on-dark">{item.label}</figcaption>
-              </figure>
+              <span class="g-steps__num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h3>{item.step}</h3>
               <p>{item.copy}</p>
             </li>
@@ -184,6 +216,11 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
       </ol>
     </div>
   </section>
+
+  <div class="g-slot" role="note" aria-label="Photo slot for the winter shoot">
+    <p class="g-label">Photo slot for the winter shoot</p>
+    <p>Full-width photo of a finished mechanical room or bathroom, Brimer crew at work beside it.</p>
+  </div>
 
   <section class="g-section">
     <div class="wrap">

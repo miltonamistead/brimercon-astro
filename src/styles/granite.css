@@ -198,22 +198,48 @@ body.granite {
   color: var(--g-paper);
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero: full-bleed photo, copy bottom-left over a shade ---------- */
 
 .granite .g-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(88vh, 46rem);
   background: var(--g-dark);
   color: var(--g-paper);
-  padding: 2rem 0 2.5rem;
+  overflow: hidden;
 }
 
-.granite .g-hero__grid {
-  display: grid;
-  gap: 2rem;
+.granite .g-hero__media,
+.granite .g-hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.granite .g-hero__media img {
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+.granite .g-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(20, 22, 25, 0.92) 0%, rgba(20, 22, 25, 0.55) 45%, rgba(20, 22, 25, 0.05) 80%),
+    linear-gradient(to right, rgba(20, 22, 25, 0.55) 0%, rgba(20, 22, 25, 0) 60%);
+}
+
+.granite .g-hero__text {
+  position: relative;
+  padding-top: 8rem;
+  padding-bottom: 2.5rem;
 }
 
 .granite .g-hero__h1 {
   margin: 0.75rem 0 0.75rem;
-  font-size: clamp(2.6rem, 9vw, 5.25rem);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
   line-height: 0.98;
   color: var(--g-paper);
   max-width: 15ch;
@@ -221,7 +247,7 @@ body.granite {
 
 .granite .g-hero__sub {
   font-size: 1.15rem;
-  color: var(--gold-soft);
+  color: var(--g-paper);
   max-width: 34ch;
   margin-bottom: 1.5rem;
 }
@@ -231,46 +257,84 @@ body.granite {
 }
 
 .granite .g-hero__form-link {
-  margin: 0.85rem 0 0.5rem;
+  margin: 0.85rem 0 0;
 }
 
 .granite .g-hero__form-link a {
   color: var(--g-paper);
 }
 
-.granite .g-hero__hours {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--muted-on-dark);
-  max-width: 40ch;
-}
-
-.granite .g-hero__photo {
-  margin: 0;
-}
-
-.granite .g-hero__photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 40% 45%;
-}
-
-.granite .g-hero__photo figcaption {
-  margin-top: 0.6rem;
+.granite .g-hero .g-label--on-dark {
+  color: #d9d4ca;
 }
 
 @media (min-width: 48em) {
-  .granite .g-hero {
-    padding: 4.5rem 0 4.5rem;
+  .granite .g-hero__text {
+    padding-bottom: 4rem;
   }
+}
 
-  .granite .g-hero__grid {
-    grid-template-columns: 1.35fr 1fr;
-    align-items: end;
-    gap: 3.5rem;
-  }
+/* ---------- full-width photo band ---------- */
+
+.granite .g-band {
+  position: relative;
+  margin: 0;
+  background: var(--g-dark);
+}
+
+.granite .g-band img {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 48vw, 36rem);
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.granite .g-band__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  padding-top: 3rem;
+  padding-bottom: 1.5rem;
+  font-family: var(--g-head);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--g-paper);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+.granite .g-band::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0 0;
+  background: linear-gradient(to top, rgba(20, 22, 25, 0.8), rgba(20, 22, 25, 0));
+  pointer-events: none;
+}
+
+.granite .g-band__line {
+  z-index: 1;
+}
+
+/* ---------- photo slot for the winter shoot (sample only) ---------- */
+
+.granite .g-slot {
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  min-height: clamp(16rem, 40vw, 28rem);
+  padding: 2rem 1rem;
+  text-align: center;
+  background: repeating-linear-gradient(135deg, #ebe7de 0 14px, #e4dfd5 14px 28px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.granite .g-slot p {
+  margin: 0 auto;
+  max-width: 40ch;
 }
 
 /* ---------- proof strip ---------- */
@@ -395,6 +459,76 @@ body.granite {
   background: #fff;
 }
 
+/* ---------- work and outcome pairs ---------- */
+
+.granite .g-section--pairs {
+  padding-bottom: 0;
+}
+
+.granite .g-intro {
+  font-size: 1.2rem;
+  max-width: 40ch;
+  margin-bottom: 2rem;
+}
+
+.granite .g-pairs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.granite .g-pairs li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.granite .g-pairs figure {
+  position: relative;
+  margin: 0;
+}
+
+.granite .g-pairs img {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 34vw, 30rem);
+  object-fit: cover;
+}
+
+.granite .g-pairs figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3rem 1.25rem 1.1rem;
+  background: linear-gradient(to top, rgba(20, 22, 25, 0.85), rgba(20, 22, 25, 0));
+  color: var(--g-paper);
+}
+
+.granite .g-pairs figcaption .g-label {
+  color: #d9d4ca;
+  margin-bottom: 0.3rem;
+}
+
+.granite .g-pairs__line {
+  display: block;
+  font-family: var(--g-head);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+@media (min-width: 48em) {
+  .granite .g-pairs li {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .granite .g-pairs figcaption {
+    padding: 4rem 2rem 1.5rem;
+  }
+}
+
 /* ---------- services list ---------- */
 
 .granite .g-services {
@@ -458,49 +592,46 @@ body.granite {
   }
 }
 
-/* ---------- how we work ---------- */
+/* ---------- how we work: numbered steps ---------- */
 
-.granite .g-work {
+.granite .g-steps {
   display: grid;
-  gap: 2.5rem 1.5rem;
+  gap: 2rem 2.5rem;
   grid-template-columns: 1fr;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.granite .g-work figure {
-  margin: 0 0 1rem;
+.granite .g-steps li {
+  border-top: 1px solid rgba(244, 241, 234, 0.25);
+  padding-top: 1rem;
 }
 
-.granite .g-work img {
+.granite .g-steps__num {
   display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  font-family: var(--g-mono);
+  font-size: 0.8rem;
+  color: var(--g-red);
+  margin-bottom: 0.75rem;
 }
 
-.granite .g-work figcaption {
-  margin-top: 0.5rem;
-}
-
-.granite .g-work h3 {
+.granite .g-steps h3 {
   margin-bottom: 0.35rem;
 }
 
-.granite .g-work p {
+.granite .g-steps p {
   margin: 0;
-  font-size: 0.98rem;
 }
 
 @media (min-width: 40em) {
-  .granite .g-work {
+  .granite .g-steps {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 64em) {
-  .granite .g-work {
+  .granite .g-steps {
     grid-template-columns: repeat(4, 1fr);
   }
 }
