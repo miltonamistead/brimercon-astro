@@ -1,0 +1,274 @@
+---
+/**
+ * Granite design sample (Milton picked the Granite direction, 2026-12-19).
+ *
+ * A side-by-side sample of the proposed look for the home page. It lives on its own
+ * address on a preview branch so the live home page, its copy and its rankings are
+ * untouched. Never indexed. If Milton approves, the look moves onto index.astro and this
+ * file is deleted; it must not ship to production as a page of its own.
+ *
+ * What carries over unchanged from the live home page: the H1, the phone number and its
+ * tel: link, the 24-hour hours line, every service link with its live summary, all 24
+ * town links, the FAQ answers (shared data), the review text, and the lead form.
+ * Photos: only real Brimer job photos (Truckee, 2026-07-22). No generated images.
+ */
+import Base from "@/layouts/Base.astro";
+import RequestFormSection from "@/components/RequestFormSection.astro";
+import Faq from "@/components/Faq.astro";
+import { services } from "@/data/services";
+import { site, serviceAreaGroups } from "@/data/site";
+import { towns, getTown } from "@/data/towns";
+import { isTownBuilt } from "@/data/golden";
+import { faqs as allFaqs } from "@/data/faqs";
+import { topReviews, ratingSummary } from "@/data/reviews";
+import "@/styles/granite.css";
+
+const title = "Granite design sample | Brimer Plumbing";
+const description = "Design sample for review. Not a public page.";
+
+const rating = ratingSummary();
+const reviews = topReviews(3);
+
+const work = [
+  {
+    src: "/images/granite/gas-pressure-gauge.webp",
+    alt: "Pressure gauge on a gas line test at a Truckee home, pines behind.",
+    label: "Gas pressure test, Truckee",
+    step: "We find the cause first",
+    copy: "Pressure tests and a look at the whole system before we recommend anything.",
+  },
+  {
+    src: "/images/granite/floors-covered.webp",
+    alt: "Drop cloths covering the floor and stone hearth before work in a Truckee living room.",
+    label: "Floors covered, Truckee",
+    step: "Your home stays protected",
+    copy: "Floors, hearths and finishes get covered before the tools come in.",
+  },
+  {
+    src: "/images/granite/pipe-through-soffit.webp",
+    alt: "New pipe run dropping through a wood soffit on the outside of a Truckee home.",
+    label: "New pipe run, Truckee",
+    step: "Options before work starts",
+    copy: "You see the choices and the price first, then we do the work you picked.",
+  },
+  {
+    src: "/images/granite/fireplace-insert.webp",
+    alt: "Gas fireplace insert being set into a framed wall, black iron gas supply in front.",
+    label: "Gas fireplace insert, Truckee",
+    step: "Tested before we leave",
+    copy: "We test the work, walk you through it and clean up.",
+  },
+];
+
+const featuredSlugs = ["truckee", "tahoe-donner", "donner-lake", "northstar", "kings-beach", "tahoe-city"];
+const featured = featuredSlugs.map((slug) => getTown(slug)!).filter(Boolean);
+const permitShort = (authority: string) =>
+  authority.includes("Town of Truckee")
+    ? "Town of Truckee"
+    : authority.includes("Placer County")
+      ? "Placer County"
+      : authority.includes("El Dorado County")
+        ? "El Dorado County"
+        : "Nevada County";
+const otherGroups = serviceAreaGroups
+  .map((group) => ({
+    label: group.label,
+    towns: group.towns.filter((slug) => !featuredSlugs.includes(slug)).map((slug) => getTown(slug)!),
+  }))
+  .filter((group) => group.towns.length > 0);
+if (featured.length + otherGroups.reduce((n, g) => n + g.towns.length, 0) !== towns.length) {
+  throw new Error("Granite sample: every town must be linked exactly once");
+}
+
+const SAMPLE_FAQS = [
+  "Do you offer emergency plumbing service?",
+  "What areas do you serve?",
+  "Do you work with property managers?",
+  "Are you licensed and insured?",
+  "How do I get the fastest service?",
+];
+const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).filter(
+  (faq): faq is NonNullable<typeof faq> => Boolean(faq),
+);
+---
+
+<Base title={title} description={description} noindex bodyClass="granite">
+  <section class="g-hero" aria-label="Brimer Plumbing introduction">
+    <div class="wrap g-hero__grid">
+      <div class="g-hero__text">
+        <p class="g-label g-label--on-dark">Licensed plumber · CSLB {site.cslb} · Since {site.founded}</p>
+        <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe.</h1>
+        <p class="g-hero__sub">Gas, service and repair for mountain homes. {site.hoursLabel}.</p>
+        <a class="btn-call g-hero__call" href={site.phoneHref}>
+          <span aria-hidden="true">&#9742;</span>
+          <span>Call {site.phoneDisplay}</span>
+        </a>
+        <p class="g-hero__form-link"><a href="#lead-form">Or send a service request</a></p>
+        <p class="g-hero__hours">{site.afterHoursLine}</p>
+      </div>
+      <figure class="g-hero__photo">
+        <img
+          src="/images/granite/gas-pressure-gauge.webp"
+          alt="Pressure gauge on a gas line test at a Truckee home, pines behind."
+          width="768"
+          height="1024"
+          fetchpriority="high"
+        />
+        <figcaption class="g-label g-label--on-dark">Gas pressure test, Truckee</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="g-proof" aria-label="Credentials">
+    <ul class="wrap g-proof__list">
+      {
+        rating && (
+          <li>
+            <a href={site.googleReviewsUrl}>
+              <span class="g-proof__big">{rating.display}</span>
+              <span class="g-label">{rating.total} Google reviews</span>
+            </a>
+          </li>
+        )
+      }
+      <li>
+        <span class="g-proof__big">24/7</span>
+        <span class="g-label">Open every day</span>
+      </li>
+      <li>
+        <span class="g-proof__big">Since {site.founded}</span>
+        <span class="g-label">Truckee and North Lake Tahoe</span>
+      </li>
+      <li>
+        <span class="g-proof__big">{site.cslb}</span>
+        <span class="g-label">CA CSLB license</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="g-section" id="services">
+    <div class="wrap">
+      <h2>Plumbing services for Truckee mountain homes</h2>
+      <ul class="g-services">
+        {
+          services.map((service) => (
+            <li>
+              <a href={`/services/${service.slug}/`}>
+                <span class="g-services__name">{service.name}</span>
+                <span class="g-services__line">{service.summary}</span>
+                <span class="g-services__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="g-section g-section--dark">
+    <div class="wrap">
+      <h2>How we work in your home</h2>
+      <ol class="g-work">
+        {
+          work.map((item) => (
+            <li>
+              <figure>
+                <img src={item.src} alt={item.alt} width="768" height="1024" loading="lazy" decoding="async" />
+                <figcaption class="g-label g-label--on-dark">{item.label}</figcaption>
+              </figure>
+              <h3>{item.step}</h3>
+              <p>{item.copy}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <div class="wrap">
+      <h2>What Truckee homeowners say about us</h2>
+      <ul class="g-reviews">
+        {
+          reviews.map((review) => (
+            <li>
+              <blockquote>
+                <p>{review.quote}</p>
+              </blockquote>
+              <p class="g-label">
+                {review.author}
+                {review.location ? ` · ${review.location}` : ""}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="g-more">
+        <a href={site.googleReviewsUrl}>Read the reviews on Google</a>
+        <span aria-hidden="true"> · </span>
+        <a href={site.yelpUrl}>Read the reviews on Yelp</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="g-section g-section--rule">
+    <div class="wrap">
+      <h2>Towns we serve around North Lake Tahoe</h2>
+      <table class="g-towns">
+        <thead>
+          <tr>
+            <th scope="col" class="g-label">Town</th>
+            <th scope="col" class="g-label">Elevation</th>
+            <th scope="col" class="g-label">Permits</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            featured.map((town) => (
+              <tr>
+                <th scope="row">
+                  {isTownBuilt(town.slug) ? <a href={`/service-areas/${town.slug}/`}>{town.name}</a> : town.name}
+                </th>
+                <td class="g-mono">{town.elevationFt ? `${town.elevationFt} ft` : "Varies"}</td>
+                <td class="g-mono">{permitShort(town.permitAuthority)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <div class="g-town-groups">
+        {
+          otherGroups.map((group) => (
+            <div>
+              <p class="g-label">{group.label}</p>
+              <ul>
+                {group.towns.map((town) => (
+                  <li>
+                    {isTownBuilt(town.slug) ? <a href={`/service-areas/${town.slug}/`}>{town.name}</a> : town.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="g-more"><a href="/service-areas/">All service areas</a></p>
+    </div>
+  </section>
+
+  <Faq heading="Common plumbing questions" faqs={faqs} />
+  <p class="wrap g-more g-more--faq"><a href="/faqs/">More plumbing questions</a></p>
+
+  <RequestFormSection soft />
+
+  <section class="g-section g-section--dark g-close">
+    <div class="wrap">
+      <h2>Talk to a Truckee plumber today</h2>
+      <p>{site.afterHoursLine}</p>
+      <a class="btn-call g-close__call" href={site.phoneHref}>
+        <span aria-hidden="true">&#9742;</span>
+        <span>Call {site.phoneDisplay}</span>
+      </a>
+    </div>
+  </section>
+</Base>

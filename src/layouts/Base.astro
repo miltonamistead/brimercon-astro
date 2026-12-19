@@ -12,9 +12,11 @@ interface Props {
   /** Force noindex regardless of environment (thank-you, 404). */
   noindex?: boolean;
   ogType?: string;
+  /** Optional class on <body>, used by the Granite design sample only. */
+  bodyClass?: string;
 }
 
-const { title, description, noindex = false, ogType = "website" } = Astro.props;
+const { title, description, noindex = false, ogType = "website", bodyClass } = Astro.props;
 
 const path = Astro.url.pathname;
 const canonical = canonicalUrl(path);
@@ -82,7 +84,7 @@ const tracking = trackingEnabled();
       )
     }
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
