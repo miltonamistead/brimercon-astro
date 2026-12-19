@@ -104,7 +104,7 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
     <div class="wrap g-hero__text">
       <p class="g-label g-label--on-dark">Licensed plumber · CSLB {site.cslb} · Since {site.founded}</p>
       <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe.</h1>
-      <p class="g-hero__sub">Gas, service and repair for mountain homes. {site.hoursLabel}.</p>
+      <p class="g-hero__sub">Gas, service and repair for mountain homes.</p>
       <a class="btn-call g-hero__call" href={site.phoneHref}>
         <span aria-hidden="true">&#9742;</span>
         <span>Call {site.phoneDisplay}</span>
@@ -125,10 +125,6 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
           </li>
         )
       }
-      <li>
-        <span class="g-proof__big">24 hours</span>
-        <span class="g-label">Open every day</span>
-      </li>
       <li>
         <span class="g-proof__big">Since {site.founded}</span>
         <span class="g-label">Truckee and North Lake Tahoe</span>
@@ -190,7 +186,6 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
       loading="lazy"
       decoding="async"
     />
-    <figcaption class="g-band__line wrap">{site.afterHoursLine}</figcaption>
   </figure>
 
   <section class="g-section g-section--dark">
@@ -294,7 +289,7 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
   <section class="g-section g-section--dark g-close">
     <div class="wrap">
       <h2>Talk to a Truckee plumber today</h2>
-      <p>{site.afterHoursLine}</p>
+      <p>Call {site.phoneDisplay}. If we miss you, leave a message.</p>
       <a class="btn-call g-close__call" href={site.phoneHref}>
         <span aria-hidden="true">&#9742;</span>
         <span>Call {site.phoneDisplay}</span>

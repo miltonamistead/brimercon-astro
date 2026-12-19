@@ -364,8 +364,9 @@ body.granite {
 
 @media (min-width: 48em) {
   .granite .g-proof__list {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    column-gap: 4rem;
     padding-top: 1.1rem;
     padding-bottom: 1.1rem;
   }
