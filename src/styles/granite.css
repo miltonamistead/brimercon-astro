@@ -459,16 +459,10 @@ body.granite {
   background: #fff;
 }
 
-/* ---------- work and outcome pairs ---------- */
+/* ---------- photo tiles ---------- */
 
 .granite .g-section--pairs {
   padding-bottom: 0;
-}
-
-.granite .g-intro {
-  font-size: 1.2rem;
-  max-width: 40ch;
-  margin-bottom: 2rem;
 }
 
 .granite .g-pairs {
@@ -484,39 +478,38 @@ body.granite {
   margin-bottom: 2px;
 }
 
-.granite .g-pairs figure {
+.granite .g-tile {
   position: relative;
-  margin: 0;
+  display: block;
+  color: var(--g-paper);
+  text-decoration: none;
+  overflow: hidden;
 }
 
-.granite .g-pairs img {
+.granite .g-tile img {
   display: block;
   width: 100%;
   height: clamp(16rem, 34vw, 30rem);
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-.granite .g-pairs figcaption {
+.granite .g-tile:hover img {
+  transform: scale(1.02);
+}
+
+.granite .g-tile__name {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   padding: 3rem 1.25rem 1.1rem;
-  background: linear-gradient(to top, rgba(20, 22, 25, 0.85), rgba(20, 22, 25, 0));
-  color: var(--g-paper);
-}
-
-.granite .g-pairs figcaption .g-label {
-  color: #d9d4ca;
-  margin-bottom: 0.3rem;
-}
-
-.granite .g-pairs__line {
-  display: block;
+  background: linear-gradient(to top, rgba(20, 22, 25, 0.8), rgba(20, 22, 25, 0));
   font-family: var(--g-head);
   font-size: clamp(1.3rem, 2.4vw, 1.75rem);
   font-weight: 600;
   line-height: 1.1;
+  color: var(--g-paper);
 }
 
 @media (min-width: 48em) {
@@ -524,7 +517,7 @@ body.granite {
     grid-template-columns: 1fr 1fr;
   }
 
-  .granite .g-pairs figcaption {
+  .granite .g-tile__name {
     padding: 4rem 2rem 1.5rem;
   }
 }

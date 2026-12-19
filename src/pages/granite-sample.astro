@@ -38,22 +38,22 @@ const steps = [
   { step: "Tested before we leave", copy: "We test the work, walk you through it and clean up." },
 ];
 
-// Work and outcome pairs (Milton, 2026-12-19): show the work, then what it means for
-// the owner, a finished house that is ready for the weekend. Existing site images
-// until the winter shoot replaces them slot for slot.
+// Photo tiles (Milton, 2026-12-19): the work next to the finished result, so the
+// pictures carry the trust and the words stay plain. Each tile names the service and
+// links to its page. Existing site images until the winter shoot replaces them.
 const pairs = [
-  {
-    work: { src: "/images/work/tankless-install.webp", w: 1600, h: 1067, alt: "Tankless water heater installed on a garage wall with copper connections.", line: "Tankless heater sized for altitude and cold water" },
-    outcome: { src: "/images/work/bathroom-outcome.webp", w: 1024, h: 683, alt: "Finished mountain cabin bathroom with a glass-door tile shower.", line: "Hot showers for everyone, all weekend" },
-  },
-  {
-    work: { src: "/images/work/gas-line-pressure-test.webp", w: 1600, h: 900, alt: "Plumber pressure testing a new gas line in a Truckee home.", line: "Gas line run and pressure tested" },
-    outcome: { src: "/images/work/gas-fireplace-outcome.webp", w: 1600, h: 1067, alt: "Gas fireplace burning in a mountain living room with a snowy view.", line: "The fire is on when you walk in" },
-  },
-  {
-    work: { src: "/images/work/water-heater-install.webp", w: 1600, h: 1067, alt: "New tank water heater installed in a Truckee garage with copper piping and seismic straps.", line: "Water heater replaced before the season" },
-    outcome: { src: "/images/work/kitchen-faucet-outcome.webp", w: 1024, h: 683, alt: "New brushed nickel kitchen faucet running over a stainless sink.", line: "Everything works when you arrive" },
-  },
+  [
+    { src: "/images/work/tankless-install.webp", w: 1600, h: 1067, alt: "Tankless water heater installed on a garage wall with copper connections.", name: "Tankless water heaters", href: "/services/tankless-water-heaters/" },
+    { src: "/images/work/bathroom-outcome.webp", w: 1024, h: 683, alt: "Finished mountain cabin bathroom with a glass-door tile shower.", name: "Kitchen and bath plumbing", href: "/services/kitchen-bath-plumbing/" },
+  ],
+  [
+    { src: "/images/work/gas-line-pressure-test.webp", w: 1600, h: 900, alt: "Plumber pressure testing a new gas line in a Truckee home.", name: "Gas lines", href: "/services/gas-services/" },
+    { src: "/images/work/gas-fireplace-outcome.webp", w: 1600, h: 1067, alt: "Gas fireplace burning in a mountain living room with a snowy view.", name: "Gas fireplaces", href: "/services/gas-services/" },
+  ],
+  [
+    { src: "/images/work/water-heater-install.webp", w: 1600, h: 1067, alt: "New tank water heater installed in a Truckee garage with copper piping and seismic straps.", name: "Water heaters", href: "/services/water-heaters/" },
+    { src: "/images/work/kitchen-faucet-outcome.webp", w: 1024, h: 683, alt: "New brushed nickel kitchen faucet running over a stainless sink.", name: "Fixtures", href: "/services/kitchen-bath-plumbing/" },
+  ],
 ];
 
 const featuredSlugs = ["truckee", "tahoe-donner", "donner-lake", "northstar", "kings-beach", "tahoe-city"];
@@ -142,27 +142,20 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
 
   <section class="g-section g-section--pairs">
     <div class="wrap">
-      <h2>The work, and a home ready for the weekend</h2>
-      <p class="g-intro">You arrive with friends and family, and the house just works.</p>
+      <h2>Plumbing for Truckee and Tahoe homes since 1997</h2>
     </div>
     <ul class="g-pairs">
       {
         pairs.map((pair) => (
           <li>
-            <figure>
-              <img src={pair.work.src} alt={pair.work.alt} width={pair.work.w} height={pair.work.h} loading="lazy" decoding="async" />
-              <figcaption>
-                <span class="g-label">The work</span>
-                <span class="g-pairs__line">{pair.work.line}</span>
-              </figcaption>
-            </figure>
-            <figure>
-              <img src={pair.outcome.src} alt={pair.outcome.alt} width={pair.outcome.w} height={pair.outcome.h} loading="lazy" decoding="async" />
-              <figcaption>
-                <span class="g-label">The outcome</span>
-                <span class="g-pairs__line">{pair.outcome.line}</span>
-              </figcaption>
-            </figure>
+            {pair.map((tile) => (
+              <a class="g-tile" href={tile.href}>
+                <img src={tile.src} alt={tile.alt} width={tile.w} height={tile.h} loading="lazy" decoding="async" />
+                <span class="g-tile__name">
+                  {tile.name} <span aria-hidden="true">&rarr;</span>
+                </span>
+              </a>
+            ))}
           </li>
         ))
       }
@@ -171,7 +164,7 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
 
   <section class="g-section g-section--rule" id="services">
     <div class="wrap">
-      <h2>Plumbing services for Truckee mountain homes</h2>
+      <h2>Water heaters, gas lines, leaks and drains</h2>
       <ul class="g-services">
         {
           services.map((service) => (
