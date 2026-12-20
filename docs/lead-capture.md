@@ -129,3 +129,12 @@ Only what the form asks. No raw IP stored. No third-party trackers on staging. `
 ## 7. QA
 
 `docs/qa-plan.md` §4 lists the cases: valid JSON, valid form-encoded with no JS, honeypot, time trap, missing phone, missing message, `GET`, delivery-failure-with-`LEAD_REQUIRE_DELIVERY`, and a browser pass on the preview at desktop and 390px.
+
+## Ad attribution (2026-12-20)
+
+Every lead form carries ten hidden fields: gclid, wbraid, gbraid, utm_source, utm_medium, utm_campaign, utm_term, utm_content, landing_page, referrer.
+
+- Capture: `src/lib/attribution-client.ts`, loaded on every page from `Base.astro`. Stored in sessionStorage and the first-party cookie `brimer_attr` (90 days, Path=/, SameSite=Lax, Secure). The latest paid touch (gclid, wbraid, gbraid, or utm_medium cpc/ppc/paid) overwrites; otherwise the first touch is kept. Storage failures are swallowed.
+- Form: `LeadForm.astro` fills the fields on load and again just before submit. Without JavaScript they post empty.
+- Server: `parseAttribution` in `src/lib/leads.ts` strips control characters, trims and caps each value at 500 characters. The values go on the lead record (so the webhook gets them) and on ten lines after `Time:` in the email: `GCLID`, `GBRAID`, `WBRAID`, `UTM_source`, `UTM_medium`, `UTM_campaign`, `UTM_term`, `UTM_content`, `Landing_page`, `Referrer`, each `Label: value` with `(none)` for empty. A parser reads these lines, so keep the labels and order.
+- No phone number swapping or call tracking. Calls are matched on the back end.

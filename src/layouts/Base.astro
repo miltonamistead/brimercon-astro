@@ -90,5 +90,10 @@ const tracking = trackingEnabled();
     </main>
     <Footer />
     <CallBar />
+    <script>
+      // Ad attribution for lead forms (src/lib/attribution-client.ts). First-party only,
+      // on every build, and it never touches the phone number.
+      import "@/lib/attribution-client";
+    </script>
   </body>
 </html>

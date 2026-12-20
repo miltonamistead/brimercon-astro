@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { buildRecord, checkRateLimit, deliver, ipHashFor, safeSourcePath, validate, type LeadInput } from "@/lib/leads";
+import { buildRecord, checkRateLimit, deliver, ipHashFor, parseAttribution, safeSourcePath, validate, type LeadInput } from "@/lib/leads";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 
 // The only route in the project that is not prerendered.
@@ -111,7 +111,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     townContext: input.town_context,
     userAgent: request.headers.get("user-agent"),
     ip: clientAddress ?? null,
-  });
+  }, parseAttribution(input));
 
   const { deliveries, accepted } = await deliver(lead);
 

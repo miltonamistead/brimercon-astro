@@ -9,6 +9,7 @@
 import { site } from "@/data/site";
 import { townNames } from "@/data/towns";
 import { ADS_CONVERSION_SERVICE_REQUEST } from "@/data/analytics";
+import { ATTRIBUTION_FIELDS } from "@/lib/attribution-fields";
 
 interface Props {
   serviceContext?: string;
@@ -33,6 +34,8 @@ const path = Astro.url.pathname;
     {serviceContext && <input type="hidden" name="service_context" value={serviceContext} />}
     {townContext && <input type="hidden" name="town_context" value={townContext} />}
     <input type="hidden" name="ts" value="" data-lead-ts />
+    {/* Ad attribution (src/lib/attribution-client.ts): filled on load and again just before submit. */}
+    {ATTRIBUTION_FIELDS.map((name) => <input type="hidden" name={name} value="" />)}
 
     <div class="field">
       <label for="lf-name">Your name</label>
@@ -89,6 +92,8 @@ const path = Astro.url.pathname;
 </div>
 
 <script>
+  import { fillAttributionInputs } from "@/lib/attribution-client";
+
   // Progressive enhancement only. Without this the form posts normally and the server
   // redirects to /thank-you/, so the lead path never depends on JavaScript.
   for (const root of document.querySelectorAll("[data-lead-form]")) {
@@ -99,9 +104,11 @@ const path = Astro.url.pathname;
     if (!form || !done || !error) continue;
 
     if (ts) ts.value = String(Date.now());
+    fillAttributionInputs(form);
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      fillAttributionInputs(form);
       const button = form.querySelector("button[type=submit]") as HTMLButtonElement | null;
       if (button) {
         button.disabled = true;

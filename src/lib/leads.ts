@@ -8,6 +8,7 @@
 //     ephemeral, so anything written there in production is gone.
 
 import { createHash, createHmac, randomUUID } from "node:crypto";
+import { ATTRIBUTION_FIELDS, type AttributionField } from "@/lib/attribution-fields";
 
 export interface LeadInput {
   name?: string;
@@ -21,7 +22,20 @@ export interface LeadInput {
   town_context?: string;
   company_website?: string;
   ts?: string;
+  gclid?: string;
+  wbraid?: string;
+  gbraid?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
+  landing_page?: string;
+  referrer?: string;
 }
+
+/** Ad attribution carried by the form (src/lib/attribution-client.ts). null when absent. */
+export type LeadAttribution = Record<AttributionField, string | null>;
 
 export interface LeadRecord {
   id: string;
@@ -39,11 +53,37 @@ export interface LeadRecord {
   userAgent: string | null;
   ipHash: string | null;
   site: string;
+  gclid: string | null;
+  wbraid: string | null;
+  gbraid: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  utm_term: string | null;
+  utm_content: string | null;
+  landing_page: string | null;
+  referrer: string | null;
 }
 
 export type DeliveryResult = "sent" | "skipped" | "failed";
 
 const str = (value: unknown): string => (typeof value === "string" ? value.trim() : "");
+
+/**
+ * One attribution value: control characters removed, trimmed, capped at 500 characters.
+ * Removing control characters also stops a value from adding its own lines to the email.
+ */
+export function cleanAttributionValue(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const cleaned = value.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim().slice(0, 500);
+  return cleaned || null;
+}
+
+export function parseAttribution(input: LeadInput): LeadAttribution {
+  const out = {} as LeadAttribution;
+  for (const name of ATTRIBUTION_FIELDS) out[name] = cleanAttributionValue(input[name]);
+  return out;
+}
 
 /** Same-site paths only. Anything with a scheme or protocol-relative prefix is discarded. */
 export function safeSourcePath(value: unknown): string {
@@ -154,7 +194,11 @@ export function checkRateLimit(ipHash: string | null): boolean {
   return true;
 }
 
-export function buildRecord(v: Validation["values"], meta: { sourcePath: string; serviceContext?: string; townContext?: string; userAgent?: string | null; ip?: string | null }): LeadRecord {
+export function buildRecord(
+  v: Validation["values"],
+  meta: { sourcePath: string; serviceContext?: string; townContext?: string; userAgent?: string | null; ip?: string | null },
+  attribution: LeadAttribution = parseAttribution({}),
+): LeadRecord {
   return {
     id: `ld_${randomUUID().replace(/-/g, "").slice(0, 12)}`,
     receivedAt: new Date().toISOString(),
@@ -171,11 +215,25 @@ export function buildRecord(v: Validation["values"], meta: { sourcePath: string;
     userAgent: meta.userAgent ?? null,
     ipHash: ipHashFor(meta.ip ?? null),
     site: process.env.LEAD_SITE_LABEL || "brimercon-astro-staging",
+    ...attribution,
   };
 }
 
 const withTimeout = (promise: Promise<Response>, ms = 8000): Promise<Response> =>
   Promise.race([promise, new Promise<Response>((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
+
+const EMAIL_ATTRIBUTION_LINES: ReadonlyArray<[string, AttributionField]> = [
+  ["GCLID", "gclid"],
+  ["GBRAID", "gbraid"],
+  ["WBRAID", "wbraid"],
+  ["UTM_source", "utm_source"],
+  ["UTM_medium", "utm_medium"],
+  ["UTM_campaign", "utm_campaign"],
+  ["UTM_term", "utm_term"],
+  ["UTM_content", "utm_content"],
+  ["Landing_page", "landing_page"],
+  ["Referrer", "referrer"],
+];
 
 async function deliverEmail(lead: LeadRecord): Promise<DeliveryResult> {
   const key = process.env.RESEND_API_KEY?.trim();
@@ -200,6 +258,8 @@ async function deliverEmail(lead: LeadRecord): Promise<DeliveryResult> {
     `Page:    ${lead.sourcePath}`,
     `Lead id: ${lead.id}`,
     `Time:    ${lead.receivedAt}`,
+    // Ad attribution. Exact labels and order: a parser reads "Label: value", "(none)" = empty.
+    ...EMAIL_ATTRIBUTION_LINES.map(([label, key]) => `${label}: ${lead[key] ?? "(none)"}`),
   ];
 
   try {
