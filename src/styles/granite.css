@@ -339,6 +339,13 @@ body.granite {
   color: #d9d4ca;
 }
 
+@media (max-width: 47.99em) {
+  /* Phone: the van's logo sits behind the headline, so the shade reaches higher. */
+  .granite .g-hero__shade {
+    background: linear-gradient(to top, rgba(20, 22, 25, 0.94) 0%, rgba(20, 22, 25, 0.78) 50%, rgba(20, 22, 25, 0.15) 85%);
+  }
+}
+
 @media (min-width: 48em) {
   .granite .g-hero__text {
     padding-bottom: 4rem;
