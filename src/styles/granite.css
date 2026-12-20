@@ -247,16 +247,92 @@ body.granite {
   margin-bottom: 1.5rem;
 }
 
+.granite .g-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+}
+
 .granite .g-hero__call {
   max-width: 22rem;
 }
 
-.granite .g-hero__form-link {
-  margin: 0.85rem 0 0;
+.granite a.g-hero__form-link {
+  color: var(--g-paper);
 }
 
-.granite .g-hero__form-link a {
+/* Trust line: one quiet row under the call button, reviews first. */
+.granite .g-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0;
+  margin: 1.75rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(244, 241, 234, 0.22);
+  font-size: 0.95rem;
+  color: #e4dfd5;
+}
+
+.granite .g-trust li {
+  display: flex;
+  align-items: center;
+}
+
+.granite .g-trust li + li::before {
+  content: "";
+  width: 1px;
+  height: 1rem;
+  margin: 0 1rem;
+  background: rgba(244, 241, 234, 0.35);
+}
+
+.granite a.g-trust__reviews {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--g-paper);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.granite a.g-trust__reviews:hover span:last-child {
+  text-decoration: underline;
+}
+
+.granite .g-trust__g {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.granite .g-trust__g svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.granite .g-trust .stars {
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.granite .g-trust .stars__on {
+  color: #fbbc05;
+}
+
+@media (max-width: 47.99em) {
+  /* Phone: reviews on their own line, license and year share the next. */
+  .granite .g-trust li:first-child {
+    flex-basis: 100%;
+  }
+  .granite .g-trust li:nth-child(2)::before {
+    display: none;
+  }
 }
 
 .granite .g-hero .g-label--on-dark {
@@ -330,46 +406,6 @@ body.granite {
 .granite .g-slot p {
   margin: 0 auto;
   max-width: 40ch;
-}
-
-/* ---------- proof strip: one compact row ---------- */
-
-.granite .g-proof {
-  border-bottom: 1px solid var(--line);
-  background: var(--g-paper);
-}
-
-.granite .g-proof__list {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.9rem 1rem;
-  margin: 0 auto;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  list-style: none;
-}
-
-.granite .g-proof__list a {
-  display: block;
-  text-decoration: none;
-}
-
-.granite .g-proof__big {
-  display: block;
-  font-family: var(--g-head);
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-@media (min-width: 48em) {
-  .granite .g-proof__list {
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    column-gap: 4rem;
-    padding-top: 1.1rem;
-    padding-bottom: 1.1rem;
-  }
 }
 
 /* ---------- sections ---------- */

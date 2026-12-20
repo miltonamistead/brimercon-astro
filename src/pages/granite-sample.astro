@@ -23,6 +23,8 @@ import { towns, getTown } from "@/data/towns";
 import { isTownBuilt } from "@/data/golden";
 import { faqs as allFaqs } from "@/data/faqs";
 import { topReviews, ratingSummary } from "@/data/reviews";
+import Stars from "@/components/Stars.astro";
+import GoogleMark from "@/components/GoogleMark.astro";
 import "@/styles/granite.css";
 
 const title = "Granite design sample | Brimer Plumbing";
@@ -100,38 +102,31 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
     </picture>
     <div class="g-hero__shade" aria-hidden="true"></div>
     <div class="wrap g-hero__text">
-      <p class="g-label g-label--on-dark">Licensed plumber · CSLB {site.cslb} · Since {site.founded}</p>
       <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe.</h1>
       <p class="g-hero__sub">Gas, service and repair for mountain homes.</p>
-      <a class="btn-call g-hero__call" href={site.phoneHref}>
-        <span aria-hidden="true">&#9742;</span>
-        <span>Call {site.phoneDisplay}</span>
-      </a>
-      <p class="g-hero__form-link"><a href="#lead-form">Or send a service request</a></p>
+      <div class="g-hero__actions">
+        <a class="btn-call g-hero__call" href={site.phoneHref}>
+          <span aria-hidden="true">&#9742;</span>
+          <span>Call {site.phoneDisplay}</span>
+        </a>
+        <a class="g-hero__form-link" href="#lead-form">Or send a service request</a>
+      </div>
+      <ul class="g-trust" aria-label="Reviews and license">
+        {
+          rating && (
+            <li>
+              <a class="g-trust__reviews" href={site.googleReviewsUrl}>
+                <span class="g-trust__g"><GoogleMark /></span>
+                <Stars rating={rating.rating} />
+                <span>{rating.display} from {rating.total} Google reviews</span>
+              </a>
+            </li>
+          )
+        }
+        <li>CA plumbing license {site.cslb}</li>
+        <li>In Truckee since {site.founded}</li>
+      </ul>
     </div>
-  </section>
-
-  <section class="g-proof" aria-label="Credentials">
-    <ul class="wrap g-proof__list">
-      {
-        rating && (
-          <li>
-            <a href={site.googleReviewsUrl}>
-              <span class="g-proof__big">{rating.display}</span>
-              <span class="g-label">{rating.total} Google reviews</span>
-            </a>
-          </li>
-        )
-      }
-      <li>
-        <span class="g-proof__big">Since {site.founded}</span>
-        <span class="g-label">Truckee and North Lake Tahoe</span>
-      </li>
-      <li>
-        <span class="g-proof__big">{site.cslb}</span>
-        <span class="g-label">California plumbing license</span>
-      </li>
-    </ul>
   </section>
 
   <section class="g-section g-section--pairs">
