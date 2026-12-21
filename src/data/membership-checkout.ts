@@ -7,9 +7,18 @@
 export type PlanKey = "essential" | "steward" | "concierge";
 
 export const membershipCheckout: Record<PlanKey, { annual: string; monthly: string }> = {
-  essential: { annual: "", monthly: "" },
-  steward: { annual: "", monthly: "" },
-  concierge: { annual: "", monthly: "" },
+  essential: {
+    annual: "https://buy.stripe.com/4gM5kDgNxbuQfq76I75gc01",
+    monthly: "https://buy.stripe.com/4gMbJ168TcyU3HpgiH5gc02",
+  },
+  steward: {
+    annual: "https://buy.stripe.com/5kQbJ17cXcyU5Px0jJ5gc03",
+    monthly: "https://buy.stripe.com/00w7sL8h1cyU1zh1nN5gc04",
+  },
+  concierge: {
+    annual: "https://buy.stripe.com/eVqeVd2WHaqM5Px2rR5gc05",
+    monthly: "https://buy.stripe.com/6oUcN5cxheH2fq7giH5gc06",
+  },
 };
 
 export function checkoutLinks(plan: PlanKey) {
