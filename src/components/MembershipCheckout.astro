@@ -1,0 +1,18 @@
+---
+import { checkoutLinks, type PlanKey } from "@/data/membership-checkout";
+interface Props { plan: PlanKey; annualLabel: string; monthlyLabel: string }
+const { plan, annualLabel, monthlyLabel } = Astro.props;
+const { annual, monthly } = checkoutLinks(plan);
+---
+{(annual || monthly) && (
+  <div class="checkout">
+    {annual && <a class="btn-solid checkout__btn" href={annual} rel="noopener">{annualLabel}</a>}
+    {monthly && <a class="btn-ghost checkout__btn" href={monthly} rel="noopener">{monthlyLabel}</a>}
+    <p class="checkout__note">Secure checkout through Stripe.</p>
+  </div>
+)}
+<style>
+  .checkout { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.5rem; align-items: center; }
+  .checkout__btn { text-align: center; }
+  .checkout__note { flex-basis: 100%; margin: 0; font-size: 0.875rem; opacity: 0.8; }
+</style>
