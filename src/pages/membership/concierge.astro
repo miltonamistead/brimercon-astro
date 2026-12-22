@@ -1,6 +1,8 @@
 ---
 import Base from "@/layouts/Base.astro";
 import LeadForm from "@/components/LeadForm.astro";
+import MembershipCheckout from "@/components/MembershipCheckout.astro";
+import { checkoutLinks } from "@/data/membership-checkout";
 import Schema from "@/components/Schema.astro";
 import { site } from "@/data/site";
 import { breadcrumbSchema, membershipOfferSchema } from "@/lib/schema";
@@ -14,6 +16,8 @@ const crumbs = [
   { name: "Membership", path: "/membership/" },
   { name: "Concierge", path: "/membership/concierge/" },
 ];
+const pay = checkoutLinks("concierge");
+const hasCheckout = Boolean(pay.annual || pay.monthly);
 ---
 
 <Base title={title} description={description}>
@@ -43,6 +47,7 @@ const crumbs = [
           <p class="plan__price"><span class="plan__amount">$749</span><span class="plan__period">/year</span></p>
           <p class="plan__alt">or $75/month. $62.42 per month billed annually.</p>
           <p class="plan__save">Save 20% with annual billing</p>
+          <MembershipCheckout plan="concierge" annualLabel="Join for $749 a year" monthlyLabel="Join for $75 a month" />
           <p class="plan__desc">Homeowners who want complete coverage including water heater care and the highest level of access.</p>
           <ul class="plan__list">
             <li><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" /></svg>Everything in Steward</li>
@@ -61,13 +66,15 @@ const crumbs = [
   <section class="section">
     <div class="wrap">
       <h2>How to start this plan</h2>
-      <p>
-        To start Concierge, send a request below and Concierge membership will be
-        noted on it, or call {site.phoneDisplay} and ask for Concierge membership.
-        Online payment is not connected on this staging page yet, so this request
-        form and the phone call are the next steps here. We will confirm the plan
-        and the billing period with you before anything is charged.
-      </p>
+      {hasCheckout ? (
+        <p>
+          Join online with the button in the plan above. You can also send a request below or call {site.phoneDisplay}, and we will set up Concierge membership with you.
+        </p>
+      ) : (
+        <p>
+          To start Concierge, send a request below or call {site.phoneDisplay} and ask for Concierge membership. We will confirm the plan and the billing period with you before anything is charged.
+        </p>
+      )}
       <LeadForm heading="Request this plan" serviceContext="Concierge membership" />
       <p class="other-plans">
         Compare all three plans on the <a href="/membership/#tiers">membership page</a>,
