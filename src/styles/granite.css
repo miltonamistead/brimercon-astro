@@ -234,7 +234,8 @@ body.granite {
   border-right: 1.5px solid var(--ink-soft);
   border-bottom: 1.5px solid var(--ink-soft);
   font-size: 0;
-  transform: translateY(-0.2rem) rotate(45deg);
+  vertical-align: 0.3rem;
+  transform: rotate(45deg);
 }
 
 .granite .site-header__call {
@@ -630,7 +631,7 @@ body.granite {
 .granite .g-services__line {
   grid-column: 1;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 1rem;
   max-width: 62ch;
 }
 
