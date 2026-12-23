@@ -11,8 +11,10 @@
  * tel: link, the 24-hour hours line, every service link with its live summary, all 24
  * town links, the FAQ answers (shared data), the review text, and the lead form.
  * Photos (revised 2026-12-19 after Milton's review): the July phone photos were not
- * strong enough, so the sample uses the site's existing hero still and work images,
- * full width, plus one marked slot for photos from the winter shoot.
+ * strong enough, so the sample uses the site's existing hero still and work images.
+ * Polish pass (2026-12-23, Milton: "still looks vibe-coded"): one font family, one SVG
+ * icon set, sentence case, edited review excerpts, and the van band and photo slot
+ * removed until real photos from the winter shoot replace them.
  */
 import Base from "@/layouts/Base.astro";
 import RequestFormSection from "@/components/RequestFormSection.astro";
@@ -25,13 +27,36 @@ import { faqs as allFaqs } from "@/data/faqs";
 import { topReviews, ratingSummary } from "@/data/reviews";
 import Stars from "@/components/Stars.astro";
 import GoogleMark from "@/components/GoogleMark.astro";
+import GIcon from "@/components/GIcon.astro";
 import "@/styles/granite.css";
 
 const title = "Granite design sample | Brimer Plumbing";
 const description = "Design sample for review. Not a public page.";
 
 const rating = ratingSummary();
-const reviews = topReviews(3);
+// Review excerpts (Dec 23): short, verbatim sentences under a plain heading in our words,
+// so the section reads edited rather than pasted. Each pick is matched against the live
+// review text; if a refresh drops or rewords a review, the card falls back to the next
+// full review so nothing on the page is ever invented.
+const reviewPicks = [
+  { heading: "Explains the problem plainly", excerpt: "Wesley explained the issue and outlined repair recommendations in a way that was easy to understand, and Jamie was always available by text and phone." },
+  { heading: "Handles the permits", excerpt: "He converted my home from propane to natural gas and took care of all the tedious steps, ensuring everything (permits, inspections, working with subcontractors) was taken care of and done well." },
+  { heading: "Thorough, and it shows", excerpt: "He also noticed something in our house and gave his recommendations for our safety. This man is thorough and obviously cares." },
+];
+const allReviews = topReviews(12);
+const usedAuthors = new Set<string>();
+const reviews = reviewPicks.map((pick) => {
+  const found = allReviews.find((r) => r.quote.includes(pick.excerpt));
+  const review = found ?? allReviews.find((r) => !usedAuthors.has(r.author))!;
+  usedAuthors.add(review.author);
+  return { heading: found ? pick.heading : null, text: found ? pick.excerpt : review.quote, author: review.author, location: review.location, rating: review.rating };
+});
+
+// Sentence case for service names (the data keeps Title Case for the live site's menus).
+const sentence = (name: string) => {
+  const plain = name.replace(/ & /g, " and ");
+  return plain.charAt(0) + plain.slice(1).toLowerCase();
+};
 
 const steps = [
   { step: "We find the cause first", copy: "Pressure tests and a look at the whole system before we recommend anything." },
@@ -102,11 +127,11 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
     </picture>
     <div class="g-hero__shade" aria-hidden="true"></div>
     <div class="wrap g-hero__text">
-      <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe.</h1>
+      <h1 class="g-hero__h1">Plumber in Truckee and North Lake Tahoe</h1>
       <p class="g-hero__sub">Gas, service and repair for mountain homes.</p>
       <div class="g-hero__actions">
         <a class="btn-call g-hero__call" href={site.phoneHref}>
-          <span aria-hidden="true">&#9742;</span>
+          <GIcon name="phone" />
           <span>Call {site.phoneDisplay}</span>
         </a>
         <a class="g-hero__form-link" href="#lead-form">Or send a service request</a>
@@ -141,7 +166,7 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
               <a class="g-tile" href={tile.href}>
                 <img src={tile.src} alt={tile.alt} width={tile.w} height={tile.h} loading="lazy" decoding="async" />
                 <span class="g-tile__name">
-                  {tile.name} <span aria-hidden="true">&rarr;</span>
+                  {tile.name} <GIcon name="arrow" />
                 </span>
               </a>
             ))}
@@ -159,9 +184,9 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
           services.map((service) => (
             <li>
               <a href={`/services/${service.slug}/`}>
-                <span class="g-services__name">{service.name}</span>
+                <span class="g-services__name">{sentence(service.name)}</span>
                 <span class="g-services__line">{service.summary}</span>
-                <span class="g-services__arrow" aria-hidden="true">&rarr;</span>
+                <span class="g-services__arrow"><GIcon name="arrow" /></span>
               </a>
             </li>
           ))
@@ -169,17 +194,6 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
       </ul>
     </div>
   </section>
-
-  <figure class="g-band">
-    <img
-      src="/images/work/van-snowy-driveway.webp"
-      alt="Brimer Plumbing van parked in snow outside a Truckee log and stone cabin, plumber walking to the door."
-      width="1600"
-      height="1067"
-      loading="lazy"
-      decoding="async"
-    />
-  </figure>
 
   <section class="g-section g-section--dark">
     <div class="wrap">
@@ -198,11 +212,6 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
     </div>
   </section>
 
-  <div class="g-slot" role="note" aria-label="Photo slot for the winter shoot">
-    <p class="g-label">Photo slot for the winter shoot</p>
-    <p>Full-width photo of a finished mechanical room or bathroom, Brimer crew at work beside it.</p>
-  </div>
-
   <section class="g-section">
     <div class="wrap">
       <h2>What Truckee homeowners say about us</h2>
@@ -210,13 +219,17 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
         {
           reviews.map((review) => (
             <li>
-              <blockquote>
-                <p>{review.quote}</p>
-              </blockquote>
-              <p class="g-label">
-                {review.author}
-                {review.location ? ` · ${review.location}` : ""}
-              </p>
+              {review.heading && <h3>{review.heading}</h3>}
+              <figure>
+                {review.rating ? <Stars rating={review.rating} /> : null}
+                <blockquote>
+                  <p>&ldquo;{review.text}&rdquo;</p>
+                </blockquote>
+                <figcaption class="g-label">
+                  {review.author}
+                  {review.location ? `, ${review.location}` : ""}
+                </figcaption>
+              </figure>
             </li>
           ))
         }
@@ -284,7 +297,7 @@ const faqs = SAMPLE_FAQS.map((q) => allFaqs.find((faq) => faq.question === q)).f
       <h2>Talk to a Truckee plumber today</h2>
       <p>Call {site.phoneDisplay}. If we miss you, leave a message.</p>
       <a class="btn-call g-close__call" href={site.phoneHref}>
-        <span aria-hidden="true">&#9742;</span>
+        <GIcon name="phone" />
         <span>Call {site.phoneDisplay}</span>
       </a>
     </div>

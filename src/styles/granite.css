@@ -4,9 +4,9 @@
    Palette: charcoal #1c1f22, warm white #f4f1ea, stone #5c6166, logo red #d83b31 for
    marks, deeper red #b8322a for the call button (white on it is 5.95:1; charcoal on warm
    white is 14.7:1; stone on warm white is 5.55:1). One accent, no shadows, thin rules.
-   Fonts: Barlow Condensed (headings) and IBM Plex Mono (labels), both SIL OFL 1.1,
-   self-hosted from /fonts so there is no third-party font request. Body text keeps the
-   system stack so reading text needs no download. */
+   Fonts (Dec 23 polish pass): Barlow Condensed for headings and Barlow for everything
+   else, one family, both SIL OFL 1.1, self-hosted from /fonts so there is no third-party
+   font request. Icons are one SVG set (GIcon), never text glyphs. */
 
 @font-face {
   font-family: "Barlow Condensed";
@@ -25,9 +25,25 @@
 }
 
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2");
   font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -61,8 +77,9 @@ body.granite {
   --g-paper: #f4f1ea;
   --g-red: #d83b31;
   --g-head: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --g-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background: var(--g-paper);
+  font-size: 1.0625rem;
   color: var(--ink);
 }
 
@@ -78,14 +95,29 @@ body.granite {
 }
 
 .granite h2 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin-bottom: 1.5rem;
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  line-height: 1.02;
+  margin-bottom: 1.75rem;
   max-width: 22ch;
 }
 
 .granite h3 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   line-height: 1.1;
+}
+
+.granite input,
+.granite textarea,
+.granite select,
+.granite button {
+  font-family: inherit;
+}
+
+/* One icon set, sized by the text around it. */
+.granite .g-icon {
+  flex-shrink: 0;
+  width: 1.1em;
+  height: 1.1em;
 }
 
 .granite a {
@@ -129,9 +161,14 @@ body.granite {
 }
 
 .granite .btn-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.4rem;
   background: var(--accent-deep);
-  font-weight: 700;
-  font-size: 1.15rem;
+  font-weight: 600;
+  font-size: 1.2rem;
   letter-spacing: 0.01em;
 }
 
@@ -165,8 +202,74 @@ body.granite {
   background: var(--g-paper);
 }
 
+.granite .site-header__inner {
+  min-height: 4.5rem;
+}
+
+.granite .site-header__logo img {
+  height: 2.75rem;
+}
+
+.granite .site-nav > ul {
+  gap: 1.75rem;
+  font-size: 1rem;
+}
+
 .granite .site-nav a {
   font-weight: 500;
+  color: var(--ink);
+}
+
+.granite .site-nav a:hover {
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+/* Drawn chevron in place of the text caret. */
+.granite .site-nav .caret {
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-left: 0.45rem;
+  border-right: 1.5px solid var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink-soft);
+  font-size: 0;
+  transform: translateY(-0.2rem) rotate(45deg);
+}
+
+.granite .site-header__call {
+  font-family: var(--g-head);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.granite .site-header__call:hover {
+  color: var(--accent-deep);
+  text-decoration: none;
+}
+
+.granite .site-header__request {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Drawn menu bars in place of the text glyph. */
+.granite .nav-toggle {
+  border-color: var(--line-deep);
+  font-size: 0;
+}
+
+.granite .nav-toggle span {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: var(--ink);
+  box-shadow:
+    0 -6px 0 var(--ink),
+    0 6px 0 var(--ink);
 }
 
 .granite .nav-drop__card {
@@ -352,73 +455,10 @@ body.granite {
   }
 }
 
-/* ---------- full-width photo band ---------- */
-
-.granite .g-band {
-  position: relative;
-  margin: 0;
-  background: var(--g-dark);
-}
-
-.granite .g-band img {
-  display: block;
-  width: 100%;
-  height: clamp(18rem, 48vw, 36rem);
-  object-fit: cover;
-  object-position: 50% 55%;
-}
-
-.granite .g-band__line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: 0 auto;
-  padding-top: 3rem;
-  padding-bottom: 1.5rem;
-  font-family: var(--g-head);
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--g-paper);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
-}
-
-.granite .g-band::after {
-  content: "";
-  position: absolute;
-  inset: 45% 0 0 0;
-  background: linear-gradient(to top, rgba(20, 22, 25, 0.8), rgba(20, 22, 25, 0));
-  pointer-events: none;
-}
-
-.granite .g-band__line {
-  z-index: 1;
-}
-
-/* ---------- photo slot for the winter shoot (sample only) ---------- */
-
-.granite .g-slot {
-  display: grid;
-  place-content: center;
-  gap: 0.5rem;
-  min-height: clamp(16rem, 40vw, 28rem);
-  padding: 2rem 1rem;
-  text-align: center;
-  background: repeating-linear-gradient(135deg, #ebe7de 0 14px, #e4dfd5 14px 28px);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.granite .g-slot p {
-  margin: 0 auto;
-  max-width: 40ch;
-}
-
 /* ---------- sections ---------- */
 
 .granite .g-section {
-  padding: 3.5rem 0;
+  padding: 4rem 0;
 }
 
 .granite .g-section--rule {
@@ -441,7 +481,7 @@ body.granite {
 
 @media (min-width: 48em) {
   .granite .g-section {
-    padding: 5.5rem 0;
+    padding: 6rem 0;
   }
 }
 
@@ -544,6 +584,9 @@ body.granite {
   font-weight: 600;
   line-height: 1.1;
   color: var(--g-paper);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 @media (min-width: 48em) {
@@ -579,7 +622,7 @@ body.granite {
 
 .granite .g-services__name {
   font-family: var(--g-head);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.1;
 }
@@ -595,8 +638,14 @@ body.granite {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
-  font-size: 1.25rem;
+  display: flex;
+  font-size: 1.3rem;
   color: var(--g-red);
+  transition: transform 0.15s ease;
+}
+
+.granite .g-services a:hover .g-services__arrow {
+  transform: translateX(3px);
 }
 
 .granite .g-services a:hover .g-services__name {
@@ -637,10 +686,12 @@ body.granite {
 
 .granite .g-steps__num {
   display: block;
-  font-family: var(--g-mono);
-  font-size: 0.8rem;
-  color: var(--g-red);
-  margin-bottom: 0.75rem;
+  font-family: var(--g-head);
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #7d7a74;
+  margin-bottom: 0.9rem;
 }
 
 .granite .g-steps h3 {
@@ -678,12 +729,26 @@ body.granite {
   padding-top: 1.25rem;
 }
 
+.granite .g-reviews h3 {
+  margin: 0 0 0.9rem;
+}
+
+.granite .g-reviews figure {
+  margin: 0;
+}
+
+.granite .g-reviews .stars {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
 .granite .g-reviews blockquote {
-  margin: 0 0 1rem;
+  margin: 0 0 0.9rem;
 }
 
 .granite .g-reviews blockquote p {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   line-height: 1.55;
   margin: 0;
 }
