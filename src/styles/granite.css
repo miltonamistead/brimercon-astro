@@ -234,8 +234,13 @@ body.granite {
   border-right: 1.5px solid var(--ink-soft);
   border-bottom: 1.5px solid var(--ink-soft);
   font-size: 0;
-  vertical-align: 0.3rem;
+  margin-top: -0.3rem;
   transform: rotate(45deg);
+}
+
+.granite .site-nav .has-drop > a {
+  display: inline-flex;
+  align-items: center;
 }
 
 .granite .site-header__call {
